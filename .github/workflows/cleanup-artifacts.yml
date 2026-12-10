@@ -1,0 +1,48 @@
+name: Clean up old builds
+
+# Runs after every "Build APK" run (successful or not) and deletes the stored
+# APK build artifacts, keeping only the newest 3. The APK on the
+# "latest-build" release page is not an artifact and is never touched.
+# Can also be run by hand from the Actions tab.
+on:
+  workflow_run:
+    workflows: [Build APK]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: 'How many of the newest builds to keep'
+        default: '3'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: cleanup-artifacts
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep only the newest build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          KEEP: ${{ inputs.keep || '3' }}
+        run: |
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq '.artifacts[]
+                  | select(.name | startswith("kana-cards-build-"))
+                  | select(.expired | not)
+                  | "\(.created_at) \(.id) \(.size_in_bytes) \(.name)"' \
+            | sort -r > artifacts.txt
+          echo "Found $(wc -l < artifacts.txt) build artifacts; keeping the newest $KEEP"
+          head -n "$KEEP" artifacts.txt | awk '{print "Keeping  " $4}'
+          freed=0
+          while read -r created id size name; do
+            echo "Deleting $name (from $created)"
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id"
+            freed=$((freed + size))
+          done < <(tail -n +"$((KEEP + 1))" artifacts.txt)
+          echo "::notice::Freed $((freed / 1048576)) MB of artifact storage"

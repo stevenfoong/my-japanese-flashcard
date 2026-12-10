@@ -14,6 +14,7 @@ on:
       - 'tools/build_kana_decks.py'
       - 'tools/generate_audio.py'
       - '.github/workflows/generate-audio.yml'
+      - '.github/workflows/cleanup-artifacts.yml'
       - '**.md'
   workflow_dispatch:
 
