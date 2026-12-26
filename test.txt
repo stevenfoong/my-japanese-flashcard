@@ -1,0 +1,18 @@
+
+::group::✅ Passing tests
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: highlights the card kana inside an example word
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: hiragana deck loads with unique ids
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: katakana deck loads with unique ids
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: katakana_words deck loads as word cards
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: food_menu deck loads as word cards
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: menu_photos deck loads as word cards
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/widget_test.dart: every hero expression and badge item has an image
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: night-en-390
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: day-en-390
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: night-zh-390
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: day-zh-390
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: night-en-340
+✅ /home/runner/work/my-japanese-flashcard/my-japanese-flashcard/test/screens_test.dart: screens fit: day-zh-340
+::endgroup::
+
+🎉 13 tests passed.
