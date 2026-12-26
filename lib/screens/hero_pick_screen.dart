@@ -59,14 +59,16 @@ class _HeroPickScreenState extends State<HeroPickScreen> {
                     style: TextStyle(fontSize: 14, height: 1.55, color: c.muted),
                   ),
                   const SizedBox(height: 18),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  IntrinsicHeight(
+                    child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final h in HeroInfo.all) ...[
                         if (h != HeroInfo.all.first) const SizedBox(width: 12),
                         Expanded(child: _HeroCard(hero: h, selected: h.id == _pick, onTap: () => setState(() => _pick = h.id))),
                       ],
                     ],
+                    ),
                   ),
                   const SizedBox(height: 14),
                   Text(

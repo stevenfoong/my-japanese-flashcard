@@ -220,12 +220,6 @@ Future<bool> showHeroDialog(
                     clipBehavior: Clip.none,
                     children: [
                       HeroPortrait(hero: hero, mood: mood, width: 140, height: 193),
-                      if (withPartner)
-                        Positioned(
-                          right: -18,
-                          top: 0,
-                          child: HeroPortrait(hero: partner, mood: Mood.happy, width: 70, height: 80),
-                        ),
                     ],
                   ),
                   const SizedBox(width: 12),
@@ -235,6 +229,22 @@ Future<bool> showHeroDialog(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (withPartner) ...[
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: Container(
+                                padding: const EdgeInsets.all(2),
+                                decoration: BoxDecoration(color: c.rim, shape: BoxShape.circle),
+                                child: ClipOval(
+                                  child: ColoredBox(
+                                    color: partner.tint(ctx),
+                                    child: HeroPortrait(hero: partner, mood: Mood.happy, width: 58, height: 58),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                          ],
                           Text(hero.name(ctx),
                               style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.gold)),
                           const SizedBox(height: 4),

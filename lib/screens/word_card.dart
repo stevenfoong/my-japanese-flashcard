@@ -212,7 +212,8 @@ class _WordCardState extends State<WordCard> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(color: look.tip, borderRadius: BorderRadius.circular(12)),
-                child: Text(card.noteIn(context.isZh), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: look.soft)),
+                child: Text(card.noteIn(context.isZh).replaceAll('-', '\u2011'), // keeps ko-o-hi-i on one line
+                     textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: look.soft)),
               ),
             ],
             const SizedBox(height: 14),

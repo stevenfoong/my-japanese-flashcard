@@ -39,156 +39,172 @@ class HomeScreen extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
                     child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Image.asset('assets/brand/logo.webp', width: 46, height: 46),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(context.tr('MERGELORE', '合成傳說'),
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2.5, height: 1.25, color: c.gold)),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(context.tr('Kana Journey', '假名之旅'),
-                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2)),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    _StreakPill(days: state.streak),
-                    const SizedBox(width: 8),
-                    PlateIcon(
-                      icon: Icons.settings_outlined,
-                      label: context.tr('Settings', '設定'),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                      ),
-                    ),
-                  ],
-                ),
-                if (state.initError != null) ...[
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: c.redSoft, borderRadius: BorderRadius.circular(14)),
-                    child: SelectableText(
-                      '${state.initError}\n${context.tr('Progress will not be saved until this is fixed.', '修復之前無法儲存進度。')}',
-                      style: TextStyle(fontSize: 12, color: c.redText),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                _HeroBanner(state: state),
-                const SizedBox(height: 14),
-                IntrinsicHeight(
-                  child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      child: _ContinueCard(
-                        set: resumeSet,
-                        cardId: state.resumeCardId,
-                        onTap: () => _open(context, resumeSet ?? PracticeSet.hiragana, resume: resumeSet != null),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    _QuickFive(onTap: () => _open(context, resumeSet ?? PracticeSet.hiragana, limit: 5)),
-                  ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Panel(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
                           children: [
-                            Text(context.tr('Flips today', '今天翻牌'), style: TextStyle(fontSize: 12, color: c.muted)),
-                            Text('${state.todayFlips}',
-                                style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, height: 1.2)),
+                            Image.asset('assets/brand/logo.webp', width: 46, height: 46),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(context.tr('MERGELORE', '合成傳說'),
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 2.5,
+                                          height: 1.25,
+                                          color: c.gold)),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(context.tr('Kana Journey', '假名之旅'),
+                                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2)),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            _StreakPill(days: state.streak),
+                            const SizedBox(width: 8),
+                            PlateIcon(
+                              icon: Icons.settings_outlined,
+                              label: context.tr('Settings', '設定'),
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                              ),
+                            ),
                           ],
                         ),
-                      ),
-                      Flexible(
-                        child: Text(
-                          context.tr('Flip at least one card a day to keep your streak', '每天至少翻一張，連續紀錄就不會中斷'),
-                          textAlign: TextAlign.right,
-                          style: TextStyle(fontSize: 12, color: c.muted),
+                        if (state.initError != null) ...[
+                          const SizedBox(height: 16),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(color: c.redSoft, borderRadius: BorderRadius.circular(14)),
+                            child: SelectableText(
+                              '${state.initError}\n${context.tr('Progress will not be saved until this is fixed.', '修復之前無法儲存進度。')}',
+                              style: TextStyle(fontSize: 12, color: c.redText),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        _HeroBanner(state: state),
+                        const SizedBox(height: 14),
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: _ContinueCard(
+                                  set: resumeSet,
+                                  cardId: state.resumeCardId,
+                                  onTap: () =>
+                                      _open(context, resumeSet ?? PracticeSet.hiragana, resume: resumeSet != null),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              _QuickFive(onTap: () => _open(context, resumeSet ?? PracticeSet.hiragana, limit: 5)),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-                _TravelPackTile(state: state),
-                const SizedBox(height: 20),
-                SectionLabel(context.tr('Practice', '練習')),
-                _DeckTile(
-                  glyph: 'あ',
-                  title: context.tr('Hiragana', '平假名'),
-                  sub: context.tr('46 basic + dakuten + combos', '46 個基本音＋濁音＋拗音'),
-                  onTap: () => _open(context, PracticeSet.hiragana),
-                ),
-                _DeckTile(
-                  glyph: 'ア',
-                  title: context.tr('Katakana', '片假名'),
-                  sub: context.tr('46 basic + dakuten + combos', '46 個基本音＋濁音＋拗音'),
-                  onTap: () => _open(context, PracticeSet.katakana),
-                ),
-                _DeckTile(
-                  glyph: 'あア',
-                  title: context.tr('Hiragana + Katakana', '平假名＋片假名'),
-                  sub: context.tr('Both scripts mixed together', '兩種假名混合練習'),
-                  onTap: () => _open(context, PracticeSet.both),
-                ),
-                const SizedBox(height: 20),
-                SectionLabel(context.tr('Read it in Japan', '在日本讀懂它')),
-                Text(context.tr('Words you will see on menus, signs and shops', '菜單、招牌和商店裡常見的字'),
-                    style: TextStyle(fontSize: 12, color: c.muted)),
-                const SizedBox(height: 10),
-                _DeckTile(
-                  glyph: 'カ',
-                  title: context.tr('Katakana words', '片假名單字'),
-                  sub: 'コーヒー, ビール, タクシー…',
-                  onTap: () => _open(context, PracticeSet.katakanaWords),
-                ),
-                _DeckTile(
-                  glyph: '食',
-                  title: context.tr('Food menu', '食物菜單'),
-                  sub: context.tr('Dishes, drinks and menu words', '菜餚、飲料與菜單用語'),
-                  onTap: () => _open(context, PracticeSet.foodMenu),
-                ),
-                _DeckTile(
-                  glyph: '品',
-                  title: context.tr('Real menus', '真實菜單'),
-                  sub: context.tr('Photos of real menu writing', '真實菜單的手寫照片'),
-                  onTap: () => _open(context, PracticeSet.realMenus),
-                ),
-                const SizedBox(height: 20),
-                SectionLabel(context.tr('Coming soon', '即將推出')),
-                for (final s in [
-                  ('漢', context.tr('Kanji', '漢字'), context.tr('By JLPT level or topic', '依 JLPT 級別或主題')),
-                  ('駅', context.tr('Train station', '車站'), context.tr('Exits, gates, platforms, tickets', '出口、剪票口、月台、車票')),
-                  ('口', context.tr('Signs & shops', '招牌與商店'), context.tr('Toilets, doors, open or closed', '洗手間、門、營業中或休息')),
-                ])
-                  _DeckTile(glyph: s.$1, title: s.$2, sub: s.$3, onTap: null),
-                const SizedBox(height: 12),
-                Center(
-                  child: TextButton(
-                    onPressed: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
-                    child: Text(context.tr('Made by Barehand · from the world of Mergelore', '由 Barehand 製作 · 來自《合成傳說》的世界'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: c.gold, decoration: TextDecoration.underline)),
-                  ),
-                ),
-              ],
+                        const SizedBox(height: 16),
+                        Panel(
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(context.tr('Flips today', '今天翻牌'),
+                                        style: TextStyle(fontSize: 12, color: c.muted)),
+                                    Text('${state.todayFlips}',
+                                        style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, height: 1.2)),
+                                  ],
+                                ),
+                              ),
+                              Flexible(
+                                child: Text(
+                                  context.tr('Flip at least one card a day to keep your streak', '每天至少翻一張，連續紀錄就不會中斷'),
+                                  textAlign: TextAlign.right,
+                                  style: TextStyle(fontSize: 12, color: c.muted),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        _TravelPackTile(state: state),
+                        const SizedBox(height: 20),
+                        SectionLabel(context.tr('Practice', '練習')),
+                        _DeckTile(
+                          glyph: 'あ',
+                          title: context.tr('Hiragana', '平假名'),
+                          sub: context.tr('46 basic + dakuten + combos', '46 個基本音＋濁音＋拗音'),
+                          onTap: () => _open(context, PracticeSet.hiragana),
+                        ),
+                        _DeckTile(
+                          glyph: 'ア',
+                          title: context.tr('Katakana', '片假名'),
+                          sub: context.tr('46 basic + dakuten + combos', '46 個基本音＋濁音＋拗音'),
+                          onTap: () => _open(context, PracticeSet.katakana),
+                        ),
+                        _DeckTile(
+                          glyph: 'あア',
+                          title: context.tr('Hiragana + Katakana', '平假名＋片假名'),
+                          sub: context.tr('Both scripts mixed together', '兩種假名混合練習'),
+                          onTap: () => _open(context, PracticeSet.both),
+                        ),
+                        const SizedBox(height: 20),
+                        SectionLabel(context.tr('Read it in Japan', '在日本讀懂它')),
+                        Text(context.tr('Words you will see on menus, signs and shops', '菜單、招牌和商店裡常見的字'),
+                            style: TextStyle(fontSize: 12, color: c.muted)),
+                        const SizedBox(height: 10),
+                        _DeckTile(
+                          glyph: 'カ',
+                          title: context.tr('Katakana words', '片假名單字'),
+                          sub: 'コーヒー, ビール, タクシー…',
+                          onTap: () => _open(context, PracticeSet.katakanaWords),
+                        ),
+                        _DeckTile(
+                          glyph: '食',
+                          title: context.tr('Food menu', '食物菜單'),
+                          sub: context.tr('Dishes, drinks and menu words', '菜餚、飲料與菜單用語'),
+                          onTap: () => _open(context, PracticeSet.foodMenu),
+                        ),
+                        _DeckTile(
+                          glyph: '品',
+                          title: context.tr('Real menus', '真實菜單'),
+                          sub: context.tr('Photos of real menu writing', '真實菜單的手寫照片'),
+                          onTap: () => _open(context, PracticeSet.realMenus),
+                        ),
+                        const SizedBox(height: 20),
+                        SectionLabel(context.tr('Coming soon', '即將推出')),
+                        for (final s in [
+                          ('漢', context.tr('Kanji', '漢字'), context.tr('By JLPT level or topic', '依 JLPT 級別或主題')),
+                          (
+                            '駅',
+                            context.tr('Train station', '車站'),
+                            context.tr('Exits, gates, platforms, tickets', '出口、剪票口、月台、車票')
+                          ),
+                          (
+                            '口',
+                            context.tr('Signs & shops', '招牌與商店'),
+                            context.tr('Toilets, doors, open or closed', '洗手間、門、營業中或休息')
+                          ),
+                        ])
+                          _DeckTile(glyph: s.$1, title: s.$2, sub: s.$3, onTap: null),
+                        const SizedBox(height: 12),
+                        Center(
+                          child: TextButton(
+                            onPressed: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
+                            child: Text(
+                                context.tr(
+                                    'Made by Barehand · from the world of Mergelore', '由 Barehand 製作 · 來自《合成傳說》的世界'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 12, color: c.gold, decoration: TextDecoration.underline)),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -220,11 +236,13 @@ class _HeroBanner extends StatelessWidget {
         ),
       0 when streak > 0 => (
           Mood.neutral,
-          context.tr("Ready for today's travel prep? We're on a $streak-day streak.", '準備好今天的行前練習了嗎？我們已經連續 $streak 天了。'),
+          context.tr(
+              "Ready for today's travel prep? We're on a $streak-day streak.", '準備好今天的行前練習了嗎？我們已經連續 $streak 天了。'),
         ),
       0 => (
           Mood.neutral,
-          context.tr("Ready to learn the signs of this realm? Let's start with a few cards.", '準備好認識這個異境的文字了嗎？先從幾張卡開始吧。'),
+          context.tr(
+              "Ready to learn the signs of this realm? Let's start with a few cards.", '準備好認識這個異境的文字了嗎？先從幾張卡開始吧。'),
         ),
       >= 50 => (
           Mood.laugh,

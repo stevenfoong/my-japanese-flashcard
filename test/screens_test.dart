@@ -82,9 +82,14 @@ void main() {
         'auto_play': false,
         'daily': jsonEncode({today: 32}),
         'totals': jsonEncode({'hiragana': 642, 'katakana': 210, 'food_menu': 120}),
-        'earned': jsonEncode({'hira100': today, 'hira500': today, 'kata100': today, 'food100': today, 'streak7': today}),
+        'earned':
+            jsonEncode({'hira100': today, 'hira500': today, 'kata100': today, 'food100': today, 'streak7': today}),
         'progress': jsonEncode({
-          'hira-ne': {'b': 2, 'd': 0, 'r': ['2026-01-01', '2026-01-02']},
+          'hira-ne': {
+            'b': 2,
+            'd': 0,
+            'r': ['2026-01-01', '2026-01-02']
+          },
         }),
         'resume_set': 'hiragana',
         'resume_card': 'hira-ne',
