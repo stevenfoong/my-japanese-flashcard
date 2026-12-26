@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_tts: ^4.0.2
   audioplayers: ^6.1.0
   shared_preferences: ^2.3.2
@@ -29,16 +31,17 @@ flutter:
     - assets/photos/
     - assets/heroes/
     - assets/items/
+    - assets/brand/
     - assets/fonts/OFL-KleeOne.txt
-    - assets/fonts/OFL-MPLUSRounded1c.txt
+    - assets/fonts/OFL-NotoSansTC.txt
   fonts:
     - family: KleeOne
       fonts:
         - asset: assets/fonts/KleeOne-SemiBold.ttf
           weight: 600
-    - family: MPlusRounded
+    - family: NotoSansTC
       fonts:
-        - asset: assets/fonts/MPLUSRounded1c-Regular.ttf
+        - asset: assets/fonts/NotoSansTC-Medium.ttf
           weight: 400
-        - asset: assets/fonts/MPLUSRounded1c-Bold.ttf
+        - asset: assets/fonts/NotoSansTC-Bold.ttf
           weight: 700

@@ -1,15 +1,20 @@
 /// One example word on the back of a card, e.g. ねこ / neko / cat.
 class Example {
-  const Example({required this.word, required this.romaji, required this.meaning});
+  const Example({required this.word, required this.romaji, required this.meaning, this.meaningZh = ''});
 
   final String word;
   final String romaji;
   final String meaning;
+  final String meaningZh;
+
+  /// Falls back to English until a word has its Chinese meaning.
+  String meaningIn(bool zh) => zh && meaningZh.isNotEmpty ? meaningZh : meaning;
 
   factory Example.fromJson(Map<String, dynamic> j) => Example(
         word: j['word'] as String,
         romaji: j['romaji'] as String,
         meaning: j['meaning'] as String,
+        meaningZh: (j['meaning_zh'] as String?) ?? '',
       );
 }
 
@@ -28,6 +33,8 @@ class KanaCard {
     required this.examples,
     this.kana = '',
     this.meaning = '',
+    this.meaningZh = '',
+    this.noteZh = '',
     this.photo = '',
   });
 
@@ -47,6 +54,13 @@ class KanaCard {
 
   /// English meaning (word decks). Empty for single-kana cards.
   final String meaning;
+
+  /// Traditional Chinese meaning and note; empty until written.
+  final String meaningZh;
+  final String noteZh;
+
+  String meaningIn(bool zh) => zh && meaningZh.isNotEmpty ? meaningZh : meaning;
+  String noteIn(bool zh) => zh && noteZh.isNotEmpty ? noteZh : note;
 
   /// Photo of the real writing (assets path), or empty.
   final String photo;
@@ -72,26 +86,31 @@ class KanaCard {
             .toList(),
         kana: (j['kana'] as String?) ?? '',
         meaning: (j['meaning'] as String?) ?? '',
+        meaningZh: (j['meaning_zh'] as String?) ?? '',
+        noteZh: (j['note_zh'] as String?) ?? '',
         photo: (j['photo'] as String?) ?? '',
       );
 }
 
 /// A choice on the home screen: which decks go into the practice session.
 class PracticeSet {
-  const PracticeSet(this.key, this.title, this.decks);
+  const PracticeSet(this.key, this.titleEn, this.titleZh, this.decks);
 
   final String key;
-  final String title;
+  final String titleEn;
+  final String titleZh;
   final List<String> decks;
 
-  static const hiragana = PracticeSet('hiragana', 'Hiragana', ['hiragana']);
-  static const katakana = PracticeSet('katakana', 'Katakana', ['katakana']);
-  static const both = PracticeSet('hiragana+katakana', 'Hiragana + Katakana', ['hiragana', 'katakana']);
-  static const katakanaWords = PracticeSet('katakana_words', 'Katakana words', ['katakana_words']);
-  static const foodMenu = PracticeSet('food_menu', 'Food menu', ['food_menu', 'menu_photos']);
-  static const realMenus = PracticeSet('menu_photos', 'Real menus', ['menu_photos']);
+  static const hiragana = PracticeSet('hiragana', 'Hiragana', '平假名', ['hiragana']);
+  static const katakana = PracticeSet('katakana', 'Katakana', '片假名', ['katakana']);
+  static const both = PracticeSet('hiragana+katakana', 'Hiragana + Katakana', '平假名＋片假名', ['hiragana', 'katakana']);
+  static const katakanaWords = PracticeSet('katakana_words', 'Katakana words', '片假名單字', ['katakana_words']);
+  static const foodMenu = PracticeSet('food_menu', 'Food menu', '食物菜單', ['food_menu', 'menu_photos']);
+  static const realMenus = PracticeSet('menu_photos', 'Real menus', '真實菜單', ['menu_photos']);
 
   static const all = [hiragana, katakana, both, katakanaWords, foodMenu, realMenus];
+
+  String title(bool zh) => zh ? titleZh : titleEn;
 
   static PracticeSet? byKey(String? key) {
     for (final s in all) {

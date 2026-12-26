@@ -11,7 +11,9 @@
    "romaji": "koohii",
    "meaning": "coffee",
    "note": "ー makes the vowel before it long: ko-o-hi-i",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "咖啡",
+   "note_zh": "ー 表示前面的母音拉長：ko-o-hi-i"
   },
   {
    "id": "kw-biiru",
@@ -20,7 +22,9 @@
    "romaji": "biiru",
    "meaning": "beer",
    "note": "Japanese has no L sound; it becomes R",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "啤酒",
+   "note_zh": "日語沒有 L 音，會變成 R"
   },
   {
    "id": "kw-juusu",
@@ -29,7 +33,8 @@
    "romaji": "juusu",
    "meaning": "juice",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "果汁"
   },
   {
    "id": "kw-miruku",
@@ -38,7 +43,9 @@
    "romaji": "miruku",
    "meaning": "milk",
    "note": "An extra u is added after the k",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "牛奶",
+   "note_zh": "k 後面會多加一個 u"
   },
   {
    "id": "kw-wain",
@@ -47,7 +54,8 @@
    "romaji": "wain",
    "meaning": "wine",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "葡萄酒"
   },
   {
    "id": "kw-uisukii",
@@ -56,7 +64,8 @@
    "romaji": "uisukii",
    "meaning": "whisky",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "威士忌"
   },
   {
    "id": "kw-haibooru",
@@ -65,7 +74,9 @@
    "romaji": "haibooru",
    "meaning": "highball (whisky and soda)",
    "note": "Very popular in izakaya bars",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "威士忌蘇打",
+   "note_zh": "居酒屋裡很受歡迎"
   },
   {
    "id": "kw-koora",
@@ -74,7 +85,8 @@
    "romaji": "koora",
    "meaning": "cola",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "可樂"
   },
   {
    "id": "kw-keeki",
@@ -83,7 +95,8 @@
    "romaji": "keeki",
    "meaning": "cake",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "蛋糕"
   },
   {
    "id": "kw-aisu",
@@ -92,7 +105,9 @@
    "romaji": "aisu",
    "meaning": "ice cream",
    "note": "Short for アイスクリーム",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "冰淇淋",
+   "note_zh": "アイスクリーム 的簡稱"
   },
   {
    "id": "kw-pan",
@@ -101,7 +116,9 @@
    "romaji": "pan",
    "meaning": "bread",
    "note": "From Portuguese pão",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "麵包",
+   "note_zh": "來自葡萄牙語 pão"
   },
   {
    "id": "kw-sarada",
@@ -110,7 +127,8 @@
    "romaji": "sarada",
    "meaning": "salad",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "沙拉"
   },
   {
    "id": "kw-suupu",
@@ -119,7 +137,8 @@
    "romaji": "suupu",
    "meaning": "soup",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "湯"
   },
   {
    "id": "kw-karee",
@@ -128,7 +147,8 @@
    "romaji": "karee",
    "meaning": "curry",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "咖哩"
   },
   {
    "id": "kw-raamen",
@@ -137,7 +157,8 @@
    "romaji": "raamen",
    "meaning": "ramen",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "拉麵"
   },
   {
    "id": "kw-hanbaagaa",
@@ -146,7 +167,8 @@
    "romaji": "hanbaagaa",
    "meaning": "hamburger",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "漢堡"
   },
   {
    "id": "kw-piza",
@@ -155,7 +177,8 @@
    "romaji": "piza",
    "meaning": "pizza",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "披薩"
   },
   {
    "id": "kw-pasuta",
@@ -164,7 +187,8 @@
    "romaji": "pasuta",
    "meaning": "pasta",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "義大利麵"
   },
   {
    "id": "kw-chiizu",
@@ -173,7 +197,8 @@
    "romaji": "chiizu",
    "meaning": "cheese",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "起司"
   },
   {
    "id": "kw-suteeki",
@@ -182,7 +207,8 @@
    "romaji": "suteeki",
    "meaning": "steak",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "牛排"
   },
   {
    "id": "kw-furaido-poteto",
@@ -191,7 +217,8 @@
    "romaji": "furaido poteto",
    "meaning": "French fries",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "薯條"
   },
   {
    "id": "kw-dezaato",
@@ -200,7 +227,8 @@
    "romaji": "dezaato",
    "meaning": "dessert",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "甜點"
   },
   {
    "id": "kw-menyuu",
@@ -209,7 +237,8 @@
    "romaji": "menyuu",
    "meaning": "menu",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "菜單"
   },
   {
    "id": "kw-setto",
@@ -218,7 +247,9 @@
    "romaji": "setto",
    "meaning": "set meal",
    "note": "ッ doubles the next consonant: set-to",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "套餐",
+   "note_zh": "ッ 表示後面的子音要停頓一拍：set-to"
   },
   {
    "id": "kw-ranchi",
@@ -227,7 +258,9 @@
    "romaji": "ranchi",
    "meaning": "lunch",
    "note": "Lunch sets are often good value",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "午餐",
+   "note_zh": "午間套餐通常很划算"
   },
   {
    "id": "kw-mooningu",
@@ -236,7 +269,9 @@
    "romaji": "mooningu",
    "meaning": "breakfast set",
    "note": "Café breakfast deal served in the morning",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "早餐套餐",
+   "note_zh": "咖啡廳早上供應的早餐優惠"
   },
   {
    "id": "kw-teikuauto",
@@ -245,7 +280,8 @@
    "romaji": "teikuauto",
    "meaning": "takeaway",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "外帶"
   },
   {
    "id": "kw-resutoran",
@@ -254,7 +290,8 @@
    "romaji": "resutoran",
    "meaning": "restaurant",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "餐廳"
   },
   {
    "id": "kw-kafe",
@@ -262,8 +299,10 @@
    "kana": "カフェ",
    "romaji": "kafe",
    "meaning": "café",
-   "note": "Small ェ joins with カ to make fe",
-   "group": "word"
+   "note": "Small ェ joins with フ to make fe",
+   "group": "word",
+   "meaning_zh": "咖啡廳",
+   "note_zh": "小寫的 ェ 和 フ 合起來唸 fe"
   },
   {
    "id": "kw-konbini",
@@ -272,7 +311,9 @@
    "romaji": "konbini",
    "meaning": "convenience store",
    "note": "Short for convenience store",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "便利商店",
+   "note_zh": "コンビニエンスストア 的簡稱"
   },
   {
    "id": "kw-suupaa",
@@ -281,7 +322,9 @@
    "romaji": "suupaa",
    "meaning": "supermarket",
    "note": "Short for supermarket",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "超市",
+   "note_zh": "スーパーマーケット 的簡稱"
   },
   {
    "id": "kw-doraggusutoa",
@@ -290,7 +333,8 @@
    "romaji": "doraggusutoa",
    "meaning": "drugstore",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "藥妝店"
   },
   {
    "id": "kw-hoteru",
@@ -299,7 +343,8 @@
    "romaji": "hoteru",
    "meaning": "hotel",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "飯店"
   },
   {
    "id": "kw-chekkuin",
@@ -308,7 +353,8 @@
    "romaji": "chekkuin",
    "meaning": "check-in",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "辦理入住"
   },
   {
    "id": "kw-chekkuauto",
@@ -317,7 +363,8 @@
    "romaji": "chekkuauto",
    "meaning": "check-out",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "退房"
   },
   {
    "id": "kw-furonto",
@@ -326,7 +373,9 @@
    "romaji": "furonto",
    "meaning": "front desk",
    "note": "Hotel reception",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "櫃台",
+   "note_zh": "飯店的接待櫃台"
   },
   {
    "id": "kw-erebeetaa",
@@ -335,7 +384,8 @@
    "romaji": "erebeetaa",
    "meaning": "elevator",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "電梯"
   },
   {
    "id": "kw-esukareetaa",
@@ -344,7 +394,8 @@
    "romaji": "esukareetaa",
    "meaning": "escalator",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "電扶梯"
   },
   {
    "id": "kw-toire",
@@ -353,7 +404,8 @@
    "romaji": "toire",
    "meaning": "toilet",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "洗手間"
   },
   {
    "id": "kw-shawaa",
@@ -362,7 +414,8 @@
    "romaji": "shawaa",
    "meaning": "shower",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "淋浴"
   },
   {
    "id": "kw-taoru",
@@ -371,7 +424,8 @@
    "romaji": "taoru",
    "meaning": "towel",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "毛巾"
   },
   {
    "id": "kw-takushii",
@@ -380,7 +434,8 @@
    "romaji": "takushii",
    "meaning": "taxi",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "計程車"
   },
   {
    "id": "kw-basu",
@@ -389,7 +444,8 @@
    "romaji": "basu",
    "meaning": "bus",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "公車"
   },
   {
    "id": "kw-hoomu",
@@ -398,7 +454,9 @@
    "romaji": "hoomu",
    "meaning": "train platform",
    "note": "From platform",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "月台",
+   "note_zh": "來自英語 platform"
   },
   {
    "id": "kw-chiketto",
@@ -407,7 +465,8 @@
    "romaji": "chiketto",
    "meaning": "ticket",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "票"
   },
   {
    "id": "kw-koin-rokkaa",
@@ -416,7 +475,9 @@
    "romaji": "koin rokkaa",
    "meaning": "coin locker",
    "note": "Found at most big stations",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "投幣式置物櫃",
+   "note_zh": "大型車站大多都有"
   },
   {
    "id": "kw-pasupooto",
@@ -425,7 +486,8 @@
    "romaji": "pasupooto",
    "meaning": "passport",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "護照"
   },
   {
    "id": "kw-kaado",
@@ -434,7 +496,9 @@
    "romaji": "kaado",
    "meaning": "card",
    "note": "Credit card or IC card",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "卡片",
+   "note_zh": "信用卡或 IC 卡"
   },
   {
    "id": "kw-reji",
@@ -443,7 +507,9 @@
    "romaji": "reji",
    "meaning": "cash register",
    "note": "Where you pay in a shop",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "收銀台",
+   "note_zh": "在店裡付款的地方"
   },
   {
    "id": "kw-reshiito",
@@ -452,7 +518,8 @@
    "romaji": "reshiito",
    "meaning": "receipt",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "收據"
   },
   {
    "id": "kw-seeru",
@@ -461,7 +528,8 @@
    "romaji": "seeru",
    "meaning": "sale",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "特賣"
   },
   {
    "id": "kw-saizu",
@@ -470,7 +538,8 @@
    "romaji": "saizu",
    "meaning": "size",
    "note": "",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "尺寸"
   },
   {
    "id": "kw-waifai",
@@ -479,7 +548,9 @@
    "romaji": "waifai",
    "meaning": "Wi-Fi",
    "note": "Often written Wi-Fi in English letters",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "Wi-Fi無線網路",
+   "note_zh": "常直接寫成英文 Wi-Fi"
   },
   {
    "id": "kw-sumaho",
@@ -488,7 +559,9 @@
    "romaji": "sumaho",
    "meaning": "smartphone",
    "note": "Short for smartphone",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "智慧型手機",
+   "note_zh": "スマートフォン 的簡稱"
   },
   {
    "id": "kw-batterii",
@@ -497,7 +570,9 @@
    "romaji": "batterii",
    "meaning": "battery",
    "note": "Also used for a power bank",
-   "group": "word"
+   "group": "word",
+   "meaning_zh": "電池",
+   "note_zh": "也指行動電源"
   }
  ]
 }

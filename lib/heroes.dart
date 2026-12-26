@@ -1,33 +1,50 @@
 import 'package:flutter/material.dart';
 
 import 'services/app_state.dart';
+import 'strings.dart';
 import 'theme.dart';
+import 'widgets.dart';
 
 /// The expressions both heroes have. [down] is Finn's "worried" and Mira's "sad".
 enum Mood { neutral, happy, laugh, thinking, surprised, tired, down }
 
 /// Finn and Mira, the two heroes of Mergelore, who travel with the player.
 class HeroInfo {
-  const HeroInfo({required this.id, required this.name, required this.role, required this.blurb, required this.downFile});
+  const HeroInfo({
+    required this.id,
+    required this.nameEn,
+    required this.nameZh,
+    required this.roleEn,
+    required this.roleZh,
+    required this.blurbEn,
+    required this.blurbZh,
+    required this.downFile,
+  });
 
   final String id;
-  final String name;
-  final String role;
-  final String blurb;
+  final String nameEn, nameZh;
+  final String roleEn, roleZh;
+  final String blurbEn, blurbZh;
   final String downFile;
 
   static const finn = HeroInfo(
     id: 'finn',
-    name: 'Finn',
-    role: 'Fighter',
-    blurb: 'Brave, warm, a little reckless with new words.',
+    nameEn: 'Finn',
+    nameZh: '芬恩',
+    roleEn: 'Fighter',
+    roleZh: '戰士',
+    blurbEn: 'Brave, warm, a little reckless with new words.',
+    blurbZh: '勇敢又熱心，遇到生字總是先衝再說。',
     downFile: 'worried',
   );
   static const mira = HeroInfo(
     id: 'mira',
-    name: 'Mira',
-    role: 'Mage',
-    blurb: 'Clever and playful. Loves a good puzzle.',
+    nameEn: 'Mira',
+    nameZh: '米拉',
+    roleEn: 'Mage',
+    roleZh: '法師',
+    blurbEn: 'Clever and playful. Loves a good puzzle.',
+    blurbZh: '聰明又調皮，最喜歡解謎。',
     downFile: 'sad',
   );
   static const all = [finn, mira];
@@ -37,6 +54,10 @@ class HeroInfo {
   /// The hero leading the way, and the one travelling along.
   static HeroInfo get lead => byId(AppState.instance.hero);
   static HeroInfo get partner => lead.id == 'finn' ? mira : finn;
+
+  String name(BuildContext context) => context.tr(nameEn, nameZh);
+  String role(BuildContext context) => context.tr(roleEn, roleZh);
+  String blurb(BuildContext context) => context.tr(blurbEn, blurbZh);
 
   String portrait(Mood mood) => 'assets/heroes/${id}_${mood == Mood.down ? downFile : mood.name}.webp';
 
@@ -66,7 +87,7 @@ class HeroPortrait extends StatelessWidget {
           hero.portrait(mood),
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
-          semanticLabel: hero.name,
+          semanticLabel: hero.name(context),
           gaplessPlayback: true,
         ),
       ),
@@ -98,7 +119,11 @@ class HeroSays extends StatelessWidget {
     final c = context.c;
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 12, 12, 0),
-      decoration: BoxDecoration(color: hero.tint(context), borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.rim, width: 2),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -116,16 +141,16 @@ class HeroSays extends StatelessWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
-                      color: c.card,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 14, offset: const Offset(0, 4))],
+                      color: c.bubble,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: c.bubbleLine),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (kana != null)
-                          Text(kana!, style: TextStyle(fontFamily: kanaFont, fontSize: 20, color: hero.accent(context))),
-                        Text(text, style: TextStyle(fontSize: 13.5, height: 1.45, color: c.text)),
+                          Text(kana!, style: TextStyle(fontFamily: kanaFont, fontSize: 20, height: 1.3, color: Parchment.seal)),
+                        Text(text, style: const TextStyle(fontSize: 13.5, height: 1.45, color: Parchment.ink)),
                         if (child != null) ...[const SizedBox(height: 8), child!],
                       ],
                     ),
@@ -133,8 +158,8 @@ class HeroSays extends StatelessWidget {
                   const SizedBox(height: 6),
                   Padding(
                     padding: const EdgeInsets.only(left: 4),
-                    child: Text(hero.name,
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: hero.accent(context))),
+                    child: Text(hero.name(context),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.gold)),
                   ),
                 ],
               ),
@@ -177,7 +202,11 @@ Future<bool> showHeroDialog(
       return Dialog(
         backgroundColor: c.card,
         insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: c.rim, width: 2),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 0, 16, 16),
           child: Column(
@@ -206,8 +235,8 @@ Future<bool> showHeroDialog(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(hero.name,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: hero.accent(ctx))),
+                          Text(hero.name(ctx),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.gold)),
                           const SizedBox(height: 4),
                           Text(text, style: TextStyle(fontSize: 16, height: 1.45, color: c.text)),
                         ],
@@ -220,7 +249,11 @@ Future<bool> showHeroDialog(
                 Container(
                   margin: const EdgeInsets.only(left: 16, top: 4, bottom: 4),
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(
+                    color: c.field,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: c.plateRim),
+                  ),
                   child: Row(
                     children: [
                       ClipRRect(
@@ -247,25 +280,11 @@ Future<bool> showHeroDialog(
                   children: [
                     if (secondary != null) ...[
                       Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => Navigator.of(ctx).pop(false),
-                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                          child: Text(secondary),
-                        ),
+                        child: PlateButton(label: secondary, main: false, onTap: () => Navigator.of(ctx).pop(false)),
                       ),
                       const SizedBox(width: 10),
                     ],
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: () => Navigator.of(ctx).pop(true),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
-                          backgroundColor: c.inverse,
-                          foregroundColor: c.onInverse,
-                        ),
-                        child: Text(cta),
-                      ),
-                    ),
+                    Expanded(child: PlateButton(label: cta, onTap: () => Navigator.of(ctx).pop(true))),
                   ],
                 ),
               ),

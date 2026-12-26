@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../badges.dart';
 import '../services/app_state.dart';
+import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -24,7 +25,7 @@ class _BadgesScreenState extends State<BadgesScreen> {
     final got = all.where((b) => b.earned(s)).length;
     final sel = all.firstWhere((b) => b.id == _selected,
         orElse: () => all.firstWhere((b) => !b.earned(s), orElse: () => all.first));
-    final groups = <String, List<TravelBadge>>{};
+    final groups = <Bilingual, List<TravelBadge>>{};
     for (final b in all) {
       groups.putIfAbsent(b.group, () => []).add(b);
     }
@@ -43,8 +44,10 @@ class _BadgesScreenState extends State<BadgesScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Travel pack', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                        Text('$got of ${all.length} items collected', style: TextStyle(fontSize: 12, color: c.muted)),
+                        Text(context.tr('Travel pack', '旅行背包'),
+                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                        Text(context.tr('$got of ${all.length} items collected', '已收集 $got / ${all.length} 件'),
+                            style: TextStyle(fontSize: 12, color: c.muted)),
                       ],
                     ),
                   ),
@@ -52,6 +55,7 @@ class _BadgesScreenState extends State<BadgesScreen> {
               ),
               const SizedBox(height: 14),
               Panel(
+                bright: true,
                 padding: const EdgeInsets.all(12),
                 child: Row(
                   children: [
@@ -61,15 +65,17 @@ class _BadgesScreenState extends State<BadgesScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(sel.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                          Text(sel.how, style: TextStyle(fontSize: 13, color: c.muted)),
+                          Text(sel.name.of(context), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                          Text(sel.how.of(context), style: TextStyle(fontSize: 13, color: c.muted)),
                           const SizedBox(height: 2),
                           Text(
-                            sel.earned(s) ? 'Collected' : 'In progress · ${sel.current(s)} / ${sel.target}',
+                            sel.earned(s)
+                                ? context.tr('Collected', '已獲得')
+                                : '${context.tr('In progress', '進行中')} · ${sel.current(s)} / ${sel.target}',
                             style: TextStyle(
                                 fontSize: 13, fontWeight: FontWeight.w700, color: sel.earned(s) ? c.green : c.amber),
                           ),
-                          Text('An item from Mergelore', style: TextStyle(fontSize: 11, color: c.muted)),
+                          Text(context.tr('An item from Mergelore', '《合成傳說》的物品'), style: TextStyle(fontSize: 11, color: c.muted)),
                         ],
                       ),
                     ),
@@ -82,7 +88,7 @@ class _BadgesScreenState extends State<BadgesScreen> {
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
                     for (final g in groups.entries) ...[
-                      SectionLabel(g.key),
+                      SectionLabel(g.key.of(context)),
                       GridView.count(
                         crossAxisCount: 4,
                         shrinkWrap: true,
@@ -151,12 +157,13 @@ class _BadgeCell extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${badge.name}, ${earned ? 'collected' : 'not collected yet'}',
+      label:
+          '${badge.name.of(context)}, ${earned ? context.tr('collected', '已獲得') : context.tr('not collected yet', '尚未獲得')}',
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: selected ? c.text : c.line, width: 2),
+          side: BorderSide(color: selected ? c.rim : c.line, width: 2),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -166,7 +173,7 @@ class _BadgeCell extends StatelessWidget {
             children: [
               _ItemImage(badge: badge, size: 52, earned: earned),
               const SizedBox(height: 4),
-              Text(badge.short, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+              Text(badge.short.of(context), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
             ],
           ),
         ),

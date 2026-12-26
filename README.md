@@ -1,4 +1,6 @@
-# Kana Cards
+# Mergelore: Kana Journey
+
+合成傳說：假名之旅. A companion to the game Mergelore, by [Barehand](https://www.barehandsgame.com/).
 
 An Android flip-card app for reading Japanese as a traveller: hiragana, katakana, and later kanji, menus, station and shop signs.
 
@@ -25,6 +27,11 @@ The `android/` folder is generated during the build by `flutter create`, then ad
 
 Kana decks are generated: edit the tables in `tools/build_kana_decks.py`, then run `python3 tools/build_kana_decks.py`.
 Card `id`s are permanent because progress is saved against them, so never rename one.
+
+## Languages
+
+The interface is in English and Traditional Chinese, written side by side in the code as `context.tr('English', '中文')`.
+Chinese card meanings live in the CSV files in `content/`: `meaning_zh` and `note_zh` for word decks, `kana-examples-zh.csv` for the example words. Cards without one show English.
 
 ## Signing
 

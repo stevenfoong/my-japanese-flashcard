@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models.dart';
+import '../strings.dart';
 
 enum Answer { again, gotIt }
 
@@ -53,6 +54,12 @@ class AppState extends ChangeNotifier {
   String? initError;
   ThemeMode themeMode = ThemeMode.system;
 
+  /// Interface language: 'system', 'en' or 'zh'.
+  String language = 'system';
+
+  /// Null follows the phone's language.
+  Locale? get locale => switch (language) { 'en' => localeEn, 'zh' => localeZh, _ => null };
+
   /// Play the card's sound automatically when it flips.
   bool autoPlay = true;
   final Map<String, CardProgress> _progress = {};
@@ -81,6 +88,7 @@ class AppState extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance().timeout(const Duration(seconds: 8));
       _prefs = prefs;
       autoPlay = prefs.getBool('auto_play') ?? true;
+      language = prefs.getString('language') ?? 'system';
       themeMode = switch (prefs.getString('theme')) {
         'light' => ThemeMode.light,
         'dark' => ThemeMode.dark,
@@ -138,6 +146,12 @@ class AppState extends ChangeNotifier {
       ThemeMode.dark => 'dark',
       ThemeMode.system => 'system',
     });
+  }
+
+  Future<void> setLanguage(String value) async {
+    language = value;
+    notifyListeners();
+    await _prefs?.setString('language', value);
   }
 
   Future<void> setHero(String id) async {

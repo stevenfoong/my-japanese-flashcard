@@ -1,10 +1,13 @@
 """Generate assets/decks/hiragana.json and assets/decks/katakana.json.
 
+Chinese meanings of the example words are in content/kana-examples-zh.csv.
+
 Edit the tables below, then run:  python3 tools/build_kana_decks.py
 
 Card ids are permanent (progress is stored against them), so never rename
 an existing key in KANA.
 """
+import csv
 import json
 from pathlib import Path
 
@@ -268,6 +271,25 @@ HIRA_NOTE = {
     "づ": "Rare; sounds the same as ず",
 }
 
+KATA_NOTE_ZH = {
+    "ヲ": "片假名中很少使用",
+    "ヂ": "很少使用，通常寫成 ジ",
+    "ヅ": "很少使用，通常寫成 ズ",
+    "エ": "長得像漢字「工」",
+    "カ": "長得像漢字「力」",
+    "ニ": "長得像漢字「二」",
+    "ハ": "長得像漢字「八」",
+    "ロ": "長得像漢字「口」",
+    "ヘ": "和平假名 へ 形狀相同"
+}
+HIRA_NOTE_ZH = {
+    "を": "發音和 お 相同，作助詞使用",
+    "ぢ": "少見，發音和 じ 相同",
+    "づ": "少見，發音和 ず 相同"
+}
+with (ROOT / "content" / "kana-examples-zh.csv").open(encoding="utf-8") as f:
+    MEANING_ZH = {r["word"]: r["meaning_zh"].strip() for r in csv.DictReader(f)}
+
 
 def to_kata(s):
     return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in s)
@@ -277,7 +299,8 @@ def examples(table, kana):
     out = []
     for word, romaji, meaning in table.get(kana, []):
         assert kana in word, f"{kana} not in example {word}"
-        out.append({"word": word, "romaji": romaji, "meaning": meaning})
+        out.append({"word": word, "romaji": romaji, "meaning": meaning,
+                    **({"meaning_zh": MEANING_ZH[word]} if MEANING_ZH.get(word) else {})})
     return out
 
 
@@ -289,13 +312,13 @@ def build():
         hira.append({
             "id": f"hira-{key}", "front": k, "romaji": shown, "group": group,
             "partner": kk, "look_alike": list(HIRA_ALIKE.get(k, "")),
-            "note": HIRA_NOTE.get(k, ""), "audio": None,
+            "note": HIRA_NOTE.get(k, ""), "note_zh": HIRA_NOTE_ZH.get(k, ""), "audio": None,
             "examples": examples(HIRA_EX, k),
         })
         kata.append({
             "id": f"kata-{key}", "front": kk, "romaji": shown, "group": group,
             "partner": k, "look_alike": list(KATA_ALIKE.get(kk, "")),
-            "note": KATA_NOTE.get(kk, ""), "audio": None,
+            "note": KATA_NOTE.get(kk, ""), "note_zh": KATA_NOTE_ZH.get(kk, ""), "audio": None,
             "examples": examples(KATA_EX, kk),
         })
     for name, title, cards in (("hiragana", "Hiragana", hira), ("katakana", "Katakana", kata)):

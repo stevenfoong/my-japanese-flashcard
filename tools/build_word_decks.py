@@ -3,10 +3,11 @@
 Edit the CSV files (on GitHub or locally), then run:
     python3 tools/build_word_decks.py
 
-CSV columns: front, kana, romaji, meaning, note
+CSV columns: front, kana, romaji, meaning, note, meaning_zh, note_zh
   front   what is written on the menu or sign (kanji, kana or both)
   kana    how it is read; the voice clip is made from this
   romaji  long vowels written twice (koohii, gyuudon)
+  meaning_zh, note_zh  Traditional Chinese (optional; English shows if empty)
 
 content/menu-photos.csv also has a "photo" column: a crop in assets/photos/.
 Every photo is its own card, even when the word is already in another deck,
@@ -54,6 +55,8 @@ def build(csv_name, deck, title, prefix, style):
         cards.append({
             "id": cid, "front": r["front"], "kana": r["kana"], "romaji": r["romaji"],
             "meaning": r["meaning"], "note": r["note"], "group": "word",
+            # Traditional Chinese; the app shows English until these are filled in.
+            **{k: r[k] for k in ("meaning_zh", "note_zh") if r.get(k)},
             **({"photo": f"photos/{photo}"} if photo else {}),
         })
     data = {"deck": deck, "title": title, "style": style, "version": 1, "cards": cards}

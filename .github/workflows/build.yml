@@ -15,6 +15,7 @@ on:
       - 'tools/generate_audio.py'
       - '.github/workflows/generate-audio.yml'
       - '.github/workflows/cleanup-artifacts.yml'
+      - '.github/workflows/preview.yml'
       - '**.md'
   workflow_dispatch:
 

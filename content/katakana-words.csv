@@ -1,56 +1,56 @@
-front,kana,romaji,meaning,note
-コーヒー,コーヒー,koohii,coffee,ー makes the vowel before it long: ko-o-hi-i
-ビール,ビール,biiru,beer,Japanese has no L sound; it becomes R
-ジュース,ジュース,juusu,juice,
-ミルク,ミルク,miruku,milk,An extra u is added after the k
-ワイン,ワイン,wain,wine,
-ウイスキー,ウイスキー,uisukii,whisky,
-ハイボール,ハイボール,haibooru,highball (whisky and soda),Very popular in izakaya bars
-コーラ,コーラ,koora,cola,
-ケーキ,ケーキ,keeki,cake,
-アイス,アイス,aisu,ice cream,Short for アイスクリーム
-パン,パン,pan,bread,From Portuguese pão
-サラダ,サラダ,sarada,salad,
-スープ,スープ,suupu,soup,
-カレー,カレー,karee,curry,
-ラーメン,ラーメン,raamen,ramen,
-ハンバーガー,ハンバーガー,hanbaagaa,hamburger,
-ピザ,ピザ,piza,pizza,
-パスタ,パスタ,pasuta,pasta,
-チーズ,チーズ,chiizu,cheese,
-ステーキ,ステーキ,suteeki,steak,
-フライドポテト,フライドポテト,furaido poteto,French fries,
-デザート,デザート,dezaato,dessert,
-メニュー,メニュー,menyuu,menu,
-セット,セット,setto,set meal,ッ doubles the next consonant: set-to
-ランチ,ランチ,ranchi,lunch,Lunch sets are often good value
-モーニング,モーニング,mooningu,breakfast set,Café breakfast deal served in the morning
-テイクアウト,テイクアウト,teikuauto,takeaway,
-レストラン,レストラン,resutoran,restaurant,
-カフェ,カフェ,kafe,café,Small ェ joins with カ to make fe
-コンビニ,コンビニ,konbini,convenience store,Short for convenience store
-スーパー,スーパー,suupaa,supermarket,Short for supermarket
-ドラッグストア,ドラッグストア,doraggusutoa,drugstore,
-ホテル,ホテル,hoteru,hotel,
-チェックイン,チェックイン,chekkuin,check-in,
-チェックアウト,チェックアウト,chekkuauto,check-out,
-フロント,フロント,furonto,front desk,Hotel reception
-エレベーター,エレベーター,erebeetaa,elevator,
-エスカレーター,エスカレーター,esukareetaa,escalator,
-トイレ,トイレ,toire,toilet,
-シャワー,シャワー,shawaa,shower,
-タオル,タオル,taoru,towel,
-タクシー,タクシー,takushii,taxi,
-バス,バス,basu,bus,
-ホーム,ホーム,hoomu,train platform,From platform
-チケット,チケット,chiketto,ticket,
-コインロッカー,コインロッカー,koin rokkaa,coin locker,Found at most big stations
-パスポート,パスポート,pasupooto,passport,
-カード,カード,kaado,card,Credit card or IC card
-レジ,レジ,reji,cash register,Where you pay in a shop
-レシート,レシート,reshiito,receipt,
-セール,セール,seeru,sale,
-サイズ,サイズ,saizu,size,
-ワイファイ,ワイファイ,waifai,Wi-Fi,Often written Wi-Fi in English letters
-スマホ,スマホ,sumaho,smartphone,Short for smartphone
-バッテリー,バッテリー,batterii,battery,Also used for a power bank
+front,kana,romaji,meaning,note,meaning_zh,note_zh
+コーヒー,コーヒー,koohii,coffee,ー makes the vowel before it long: ko-o-hi-i,咖啡,ー 表示前面的母音拉長：ko-o-hi-i
+ビール,ビール,biiru,beer,Japanese has no L sound; it becomes R,啤酒,日語沒有 L 音，會變成 R
+ジュース,ジュース,juusu,juice,,果汁,
+ミルク,ミルク,miruku,milk,An extra u is added after the k,牛奶,k 後面會多加一個 u
+ワイン,ワイン,wain,wine,,葡萄酒,
+ウイスキー,ウイスキー,uisukii,whisky,,威士忌,
+ハイボール,ハイボール,haibooru,highball (whisky and soda),Very popular in izakaya bars,威士忌蘇打,居酒屋裡很受歡迎
+コーラ,コーラ,koora,cola,,可樂,
+ケーキ,ケーキ,keeki,cake,,蛋糕,
+アイス,アイス,aisu,ice cream,Short for アイスクリーム,冰淇淋,アイスクリーム 的簡稱
+パン,パン,pan,bread,From Portuguese pão,麵包,來自葡萄牙語 pão
+サラダ,サラダ,sarada,salad,,沙拉,
+スープ,スープ,suupu,soup,,湯,
+カレー,カレー,karee,curry,,咖哩,
+ラーメン,ラーメン,raamen,ramen,,拉麵,
+ハンバーガー,ハンバーガー,hanbaagaa,hamburger,,漢堡,
+ピザ,ピザ,piza,pizza,,披薩,
+パスタ,パスタ,pasuta,pasta,,義大利麵,
+チーズ,チーズ,chiizu,cheese,,起司,
+ステーキ,ステーキ,suteeki,steak,,牛排,
+フライドポテト,フライドポテト,furaido poteto,French fries,,薯條,
+デザート,デザート,dezaato,dessert,,甜點,
+メニュー,メニュー,menyuu,menu,,菜單,
+セット,セット,setto,set meal,ッ doubles the next consonant: set-to,套餐,ッ 表示後面的子音要停頓一拍：set-to
+ランチ,ランチ,ranchi,lunch,Lunch sets are often good value,午餐,午間套餐通常很划算
+モーニング,モーニング,mooningu,breakfast set,Café breakfast deal served in the morning,早餐套餐,咖啡廳早上供應的早餐優惠
+テイクアウト,テイクアウト,teikuauto,takeaway,,外帶,
+レストラン,レストラン,resutoran,restaurant,,餐廳,
+カフェ,カフェ,kafe,café,Small ェ joins with フ to make fe,咖啡廳,小寫的 ェ 和 フ 合起來唸 fe
+コンビニ,コンビニ,konbini,convenience store,Short for convenience store,便利商店,コンビニエンスストア 的簡稱
+スーパー,スーパー,suupaa,supermarket,Short for supermarket,超市,スーパーマーケット 的簡稱
+ドラッグストア,ドラッグストア,doraggusutoa,drugstore,,藥妝店,
+ホテル,ホテル,hoteru,hotel,,飯店,
+チェックイン,チェックイン,chekkuin,check-in,,辦理入住,
+チェックアウト,チェックアウト,chekkuauto,check-out,,退房,
+フロント,フロント,furonto,front desk,Hotel reception,櫃台,飯店的接待櫃台
+エレベーター,エレベーター,erebeetaa,elevator,,電梯,
+エスカレーター,エスカレーター,esukareetaa,escalator,,電扶梯,
+トイレ,トイレ,toire,toilet,,洗手間,
+シャワー,シャワー,shawaa,shower,,淋浴,
+タオル,タオル,taoru,towel,,毛巾,
+タクシー,タクシー,takushii,taxi,,計程車,
+バス,バス,basu,bus,,公車,
+ホーム,ホーム,hoomu,train platform,From platform,月台,來自英語 platform
+チケット,チケット,chiketto,ticket,,票,
+コインロッカー,コインロッカー,koin rokkaa,coin locker,Found at most big stations,投幣式置物櫃,大型車站大多都有
+パスポート,パスポート,pasupooto,passport,,護照,
+カード,カード,kaado,card,Credit card or IC card,卡片,信用卡或 IC 卡
+レジ,レジ,reji,cash register,Where you pay in a shop,收銀台,在店裡付款的地方
+レシート,レシート,reshiito,receipt,,收據,
+セール,セール,seeru,sale,,特賣,
+サイズ,サイズ,saizu,size,,尺寸,
+ワイファイ,ワイファイ,waifai,Wi-Fi,Often written Wi-Fi in English letters,Wi-Fi無線網路,常直接寫成英文 Wi-Fi
+スマホ,スマホ,sumaho,smartphone,Short for smartphone,智慧型手機,スマートフォン 的簡稱
+バッテリー,バッテリー,batterii,battery,Also used for a power bank,電池,也指行動電源

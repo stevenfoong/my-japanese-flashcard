@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../services/app_state.dart';
+import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-/// Look of a word deck's card: a café chalkboard or a restaurant menu.
+/// Look of a word deck's card: parchment, with blue ink for katakana words
+/// and red ink for menus.
 class _CardLook {
   const _CardLook({
     required this.label,
@@ -27,22 +29,22 @@ class _CardLook {
 
   static const cafe = _CardLook(
     label: 'カタカナ · KATAKANA',
-    bg: Color(0xFF26302A),
-    border: Color(0xFF4A5A4F),
-    text: Color(0xFFFFFFFF),
-    soft: Color(0xFFB9C9BC),
-    accent: Color(0xFFF2C48D),
-    tip: Color(0xFF33403A),
+    bg: Parchment.paper,
+    border: Parchment.edge,
+    text: Parchment.ink,
+    soft: Parchment.soft,
+    accent: Color(0xFF2B4C7E),
+    tip: Parchment.inset,
   );
 
   static const menu = _CardLook(
     label: 'お品書き · MENU',
-    bg: Color(0xFF2A211B),
-    border: Color(0xFF6B5644),
-    text: Color(0xFFFFFFFF),
-    soft: Color(0xFFCDBBA2),
-    accent: Color(0xFFF2A65A),
-    tip: Color(0xFF3A2E25),
+    bg: Parchment.paper,
+    border: Parchment.edge,
+    text: Parchment.ink,
+    soft: Parchment.soft,
+    accent: Parchment.seal,
+    tip: Parchment.inset,
   );
 
   static _CardLook of(KanaCard card) => card.deck == 'katakana_words' ? cafe : menu;
@@ -75,22 +77,25 @@ class _WordCardState extends State<WordCard> {
     final look = _CardLook.of(card);
     return Semantics(
       button: true,
-      label: flipped ? '${card.front}, ${card.romaji}, ${card.meaning}. Tap for Got it' : '${card.front}. Tap to reveal',
+      label: flipped
+          ? '${card.front}, ${card.romaji}, ${card.meaningIn(context.isZh)}. ${context.tr('Tap for Got it', '點一下表示懂了')}'
+          : '${card.front}. ${context.tr('Tap to reveal', '點一下看答案')}',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
             color: look.bg,
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 30, offset: const Offset(0, 12))],
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Plate.gold, width: 2),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 20, offset: const Offset(0, 8))],
           ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(15),
               border: Border.all(color: look.border, width: 1.5),
             ),
             child: Column(
@@ -120,15 +125,15 @@ class _WordCardState extends State<WordCard> {
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('REAL MENU', style: TextStyle(fontSize: 11, letterSpacing: 3, color: look.accent)),
+          Text(context.tr('REAL MENU', '真實菜單'), style: TextStyle(fontSize: 11, letterSpacing: 3, color: look.accent)),
           const SizedBox(height: 12),
           _photo(320),
           const SizedBox(height: 16),
-          Text('Read it out loud, then tap', style: TextStyle(fontSize: 14, color: look.soft)),
+          Text(context.tr('Read it out loud, then tap', '先唸出來，再點一下'), style: TextStyle(fontSize: 14, color: look.soft)),
           const SizedBox(height: 6),
           TextButton(
             onPressed: () => setState(() => _typed = true),
-            child: Text('Show typed', style: TextStyle(color: look.accent)),
+            child: Text(context.tr('Show typed', '看印刷字'), style: TextStyle(color: look.accent)),
           ),
         ],
       );
@@ -145,11 +150,11 @@ class _WordCardState extends State<WordCard> {
           ),
         ),
         const SizedBox(height: 14),
-        Text('Read it out loud, then tap', style: TextStyle(fontSize: 14, color: look.soft)),
+        Text(context.tr('Read it out loud, then tap', '先唸出來，再點一下'), style: TextStyle(fontSize: 14, color: look.soft)),
         if (card.photo.isNotEmpty)
           TextButton(
             onPressed: () => setState(() => _typed = false),
-            child: Text('Show photo', style: TextStyle(color: look.accent)),
+            child: Text(context.tr('Show photo', '看照片'), style: TextStyle(color: look.accent)),
           ),
       ],
     );
@@ -196,18 +201,18 @@ class _WordCardState extends State<WordCard> {
                   reading: card.reading,
                   background: look.accent,
                   foreground: look.bg,
-                  label: 'Play ${card.romaji}',
+                  label: '${context.tr('Play', '播放')} ${card.romaji}',
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            Text(card.meaning, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, color: look.text)),
+            Text(card.meaningIn(context.isZh), textAlign: TextAlign.center, style: TextStyle(fontSize: 18, color: look.text)),
             if (card.note.isNotEmpty) ...[
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(color: look.tip, borderRadius: BorderRadius.circular(12)),
-                child: Text(card.note, textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: look.soft)),
+                child: Text(card.noteIn(context.isZh), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: look.soft)),
               ),
             ],
             const SizedBox(height: 14),
@@ -227,7 +232,9 @@ class _WordCardState extends State<WordCard> {
                   ),
                 const SizedBox(width: 6),
                 Text(
-                  mastery >= AppState.masteryDays ? 'Mastered' : 'Tap card = Got it',
+                  mastery >= AppState.masteryDays
+                      ? context.tr('Mastered', '已精通')
+                      : context.tr('Tap card = Got it', '點卡片 = 懂了'),
                   style: TextStyle(fontSize: 12, color: look.soft),
                 ),
               ],

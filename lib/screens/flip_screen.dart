@@ -9,6 +9,7 @@ import '../models.dart';
 import '../services/app_state.dart';
 import '../services/decks.dart';
 import '../services/speech.dart';
+import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'word_card.dart';
@@ -78,16 +79,18 @@ class _FlipScreenState extends State<FlipScreen> {
     final b = fresh.first;
     final more = fresh.length - 1;
     _dialogOpen = true;
+    final name = b.name.of(context);
     await showHeroDialog(
       context,
       mood: Mood.surprised,
       text: more > 0
-          ? 'Is that a ${b.name}? You earned it! And $more more ${more == 1 ? 'item' : 'items'} in your Travel pack.'
-          : 'Is that a ${b.name}? You earned it!',
+          ? context.tr('Look, the $name! You earned it. And $more more ${more == 1 ? 'item' : 'items'} in your Travel pack.',
+              '你看，是$name！這是你贏得的。旅行背包裡還多了 $more 件物品。')
+          : context.tr('Look, the $name! You earned it.', '你看，是$name！這是你贏得的。'),
       itemImage: b.image,
-      itemName: b.name,
-      itemWhy: b.how,
-      cta: 'Add to my pack',
+      itemName: name,
+      itemWhy: b.how.of(context),
+      cta: context.tr('Add to my pack', '放進背包'),
     );
     _dialogOpen = false;
   }
@@ -172,18 +175,22 @@ class _FlipScreenState extends State<FlipScreen> {
     if (card == null) return;
     if (a != null) {
       await _state.answer(card, a);
+      if (!mounted) return;
       if (a == Answer.again) {
         _againQueue.add((card.id, _shown + 4));
         _gotRow = 0;
         if (card.lookAlike.isNotEmpty && _shown - _lastTipAt >= 4) {
           _lastTipAt = _shown;
           _react(Mood.thinking,
-              '${card.front} again? It is easy to mix up with ${card.lookAlike.join(' and ')}. Look closely at the shape.');
+              context.tr(
+                '${card.front} again? It is easy to mix up with ${card.lookAlike.join(' and ')}. Look closely at the shape.',
+                '又是「${card.front}」？它很容易和「${card.lookAlike.join('」「')}」搞混。仔細看看字形。',
+              ));
         }
       } else {
         _gotRow++;
         if (const [10, 25, 50, 100].contains(_gotRow)) {
-          _react(Mood.happy, "$_gotRow in a row! You're reading faster than I am.");
+          _react(Mood.happy, context.tr("$_gotRow in a row! You're reading faster than I am.", '連對 $_gotRow 張！你讀得比我還快。'));
         }
       }
       _answered++;
@@ -205,9 +212,9 @@ class _FlipScreenState extends State<FlipScreen> {
       context,
       mood: Mood.laugh,
       withPartner: true,
-      text: '${widget.limit} down, and the streak lives! Same time tomorrow?',
-      cta: 'Back home',
-      secondary: '5 more',
+      text: context.tr('${widget.limit} down, and the streak lives! Same time tomorrow?', '完成 ${widget.limit} 張，連續紀錄保住了！明天同一時間見？'),
+      cta: context.tr('Back home', '回首頁'),
+      secondary: context.tr('5 more', '再 5 張'),
     );
     _dialogOpen = false;
     if (!mounted) return;
@@ -227,7 +234,8 @@ class _FlipScreenState extends State<FlipScreen> {
             : SelectableText(_error!, style: TextStyle(color: c.redText)),
       );
     }
-    return AnimatedSwitcher(
+    return ParchmentScope(
+      child: AnimatedSwitcher(
       duration: const Duration(milliseconds: 220),
       transitionBuilder: (child, anim) => FadeTransition(
         opacity: anim,
@@ -243,6 +251,7 @@ class _FlipScreenState extends State<FlipScreen> {
           : _flipped
               ? _CardBack(key: ValueKey('b${card.id}$_shown'), card: card, onEmptyTap: () => _answer(Answer.gotIt))
               : _CardFront(key: ValueKey('f${card.id}$_shown'), card: card, onTap: _flip),
+      ),
     );
   }
 
@@ -265,9 +274,12 @@ class _FlipScreenState extends State<FlipScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(widget.set.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                        Text(widget.set.title(context.isZh), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                         Text(
-                          limit == null ? 'Endless · tap Back to stop' : 'Quick $limit · ${math.min(_answered + 1, limit)} of $limit',
+                          limit == null
+                              ? context.tr('Endless · tap Back to stop', '無限模式 · 按返回停止')
+                              : context.tr('Quick $limit · ${math.min(_answered + 1, limit)} of $limit',
+                                  '快速 $limit 張 · 第 ${math.min(_answered + 1, limit)} / $limit 張'),
                           style: TextStyle(fontSize: 12, color: c.muted),
                         ),
                       ],
@@ -279,8 +291,8 @@ class _FlipScreenState extends State<FlipScreen> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text('${_state.todayFlips}',
-                            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.red)),
-                        Text('flips today', style: TextStyle(fontSize: 12, color: c.muted)),
+                            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.gold)),
+                        Text(context.tr('flips today', '今天翻牌'), style: TextStyle(fontSize: 12, color: c.muted)),
                       ],
                     ),
                   ),
@@ -320,10 +332,9 @@ class _FlipScreenState extends State<FlipScreen> {
                   Expanded(
                     flex: 10,
                     child: _BottomButton(
-                      label: 'Again',
-                      fg: c.redText,
-                      bg: c.card,
-                      border: c.red,
+                      label: context.tr('Again', '再來'),
+                      color: Plate.red,
+                      shadow: Plate.redShadow,
                       onTap: _flipped ? () => _answer(Answer.again) : null,
                     ),
                   ),
@@ -331,10 +342,7 @@ class _FlipScreenState extends State<FlipScreen> {
                   Expanded(
                     flex: 10,
                     child: _BottomButton(
-                      label: 'Skip',
-                      fg: c.muted,
-                      bg: Colors.transparent,
-                      border: c.line,
+                      label: context.tr('Skip', '跳過'),
                       onTap: card == null ? null : () => _answer(null),
                     ),
                   ),
@@ -342,10 +350,9 @@ class _FlipScreenState extends State<FlipScreen> {
                   Expanded(
                     flex: 13,
                     child: _BottomButton(
-                      label: 'Got it',
-                      fg: c.onAccent,
-                      bg: c.green,
-                      border: c.green,
+                      label: context.tr('Got it', '懂了'),
+                      color: Plate.green,
+                      shadow: Plate.greenShadow,
                       onTap: _flipped ? () => _answer(Answer.gotIt) : null,
                     ),
                   ),
@@ -360,38 +367,33 @@ class _FlipScreenState extends State<FlipScreen> {
 }
 
 class _BottomButton extends StatelessWidget {
-  const _BottomButton({
-    required this.label,
-    required this.fg,
-    required this.bg,
-    required this.border,
-    required this.onTap,
-  });
+  const _BottomButton({required this.label, required this.onTap, this.color, this.shadow});
 
   final String label;
-  final Color fg;
-  final Color bg;
-  final Color border;
   final VoidCallback? onTap;
+
+  /// Null uses the bronze plate.
+  final Color? color;
+  final Color? shadow;
 
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Opacity(
-      opacity: enabled ? 1 : 0.4,
-      child: Material(
-        color: bg,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: border, width: 2),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.45,
+        child: GamePlate(
+          color: color,
+          shadow: shadow,
+          rim: color == null ? null : context.c.rim,
           onTap: onTap,
           child: SizedBox(
-            height: 54,
+            height: 52,
             child: Center(
-              child: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: fg)),
+              child: Text(label,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Plate.cream)),
             ),
           ),
         ),
@@ -411,7 +413,7 @@ class _CardFront extends StatelessWidget {
     final c = context.c;
     return Semantics(
       button: true,
-      label: 'Card ${card.front}. Tap to reveal',
+      label: context.tr('Card ${card.front}. Tap to reveal', '卡片 ${card.front}。點一下看答案'),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -426,7 +428,8 @@ class _CardFront extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text('Say it out loud, then tap to reveal', style: TextStyle(fontSize: 14, color: c.muted)),
+              Text(context.tr('Say it out loud, then tap to reveal', '先唸出來，再點一下看答案'),
+                  style: TextStyle(fontSize: 14, color: c.muted)),
             ],
           ),
         ),
@@ -442,17 +445,23 @@ class _CardShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.c;
     return Container(
       width: double.infinity,
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: c.line),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 30, offset: const Offset(0, 12))],
+        color: Parchment.paper,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Plate.gold, width: 2),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 20, offset: const Offset(0, 8))],
       ),
-      padding: const EdgeInsets.all(18),
-      child: child,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: Parchment.edge, width: 1.5),
+        ),
+        child: child,
+      ),
     );
   }
 }
@@ -467,7 +476,7 @@ class _CardBack extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final mastery = AppState.instance.masteryOf(card.id);
-    final partnerScript = card.deck == 'hiragana' ? 'Katakana' : 'Hiragana';
+    final partnerScript = card.deck == 'hiragana' ? context.tr('Katakana', '片假名') : context.tr('Hiragana', '平假名');
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onEmptyTap,
@@ -493,7 +502,7 @@ class _CardBack extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            SpeakButton(text: card.front, background: c.red, foreground: c.onAccent, label: 'Play ${card.romaji}'),
+                            SpeakButton(text: card.front, background: c.red, foreground: c.onAccent, label: '${context.tr('Play', '播放')} ${card.romaji}'),
                           ],
                         ),
                         const SizedBox(height: 8),
@@ -507,12 +516,15 @@ class _CardBack extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: i < mastery ? c.green : Colors.transparent,
-                                  border: Border.all(color: i < mastery ? c.green : c.line, width: 2),
+                                  border: Border.all(color: i < mastery ? c.green : Parchment.edge, width: 2),
                                 ),
                               ),
                             Flexible(
                               child: Text(
-                                mastery >= AppState.masteryDays ? 'Mastered' : '$mastery of ${AppState.masteryDays} days right',
+                                mastery >= AppState.masteryDays
+                                    ? context.tr('Mastered', '已精通')
+                                    : context.tr('$mastery of ${AppState.masteryDays} days right',
+                                        '${AppState.masteryDays} 天中答對 $mastery 天'),
                                 style: TextStyle(fontSize: 12, color: c.muted),
                               ),
                             ),
@@ -525,7 +537,7 @@ class _CardBack extends StatelessWidget {
               ),
               if (card.note.isNotEmpty) ...[
                 const SizedBox(height: 10),
-                Text(card.note, style: TextStyle(fontSize: 13, color: c.muted)),
+                Text(card.noteIn(context.isZh), style: TextStyle(fontSize: 13, color: c.muted)),
               ],
               const SizedBox(height: 14),
               Row(
@@ -537,7 +549,7 @@ class _CardBack extends StatelessWidget {
                       fg: c.blue,
                       big: card.partner,
                       title: partnerScript,
-                      sub: 'same sound',
+                      sub: context.tr('same sound', '同一個音'),
                     ),
                   ),
                   if (card.lookAlike.isNotEmpty) ...[
@@ -547,7 +559,7 @@ class _CardBack extends StatelessWidget {
                         bg: c.amberSoft,
                         fg: c.amber,
                         big: card.lookAlike.join(' '),
-                        title: "Don't mix up",
+                        title: context.tr("Don't mix up", '別混淆'),
                         sub: '',
                         icon: Icons.warning_amber_rounded,
                       ),
@@ -558,14 +570,14 @@ class _CardBack extends StatelessWidget {
               if (card.examples.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(
-                  'EXAMPLE WORDS · HOLD SPEAKER FOR SLOW',
+                  context.tr('EXAMPLE WORDS · HOLD SPEAKER FOR SLOW', '例詞 · 長按喇叭可放慢'),
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1, color: c.muted),
                 ),
                 const SizedBox(height: 4),
                 for (final e in card.examples) _ExampleRow(example: e, highlight: card.front),
               ],
               const SizedBox(height: 12),
-              Text('Tap empty space = Got it',
+              Text(context.tr('Tap empty space = Got it', '點空白處 = 懂了'),
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.muted)),
             ],
           ),
@@ -632,7 +644,7 @@ class _ExampleRow extends StatelessWidget {
     final base = TextStyle(fontFamily: kanaFont, fontSize: 24, color: c.text);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
+      decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFD9C596)))),
       child: Row(
         children: [
           Flexible(
@@ -652,7 +664,7 @@ class _ExampleRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(example.romaji, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                Text(example.meaning, style: TextStyle(fontSize: 12, color: c.muted)),
+                Text(example.meaningIn(context.isZh), style: TextStyle(fontSize: 12, color: c.muted)),
               ],
             ),
           ),
@@ -660,7 +672,7 @@ class _ExampleRow extends StatelessWidget {
             text: example.word,
             background: c.blueSoft,
             foreground: c.blue,
-            label: 'Play ${example.romaji}',
+            label: '${context.tr('Play', '播放')} ${example.romaji}',
           ),
         ],
       ),

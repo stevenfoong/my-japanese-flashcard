@@ -13,17 +13,20 @@
     "マ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "アイス",
      "romaji": "aisu",
-     "meaning": "ice cream"
+     "meaning": "ice cream",
+     "meaning_zh": "冰淇淋"
     },
     {
      "word": "アメリカ",
      "romaji": "amerika",
-     "meaning": "America"
+     "meaning": "America",
+     "meaning_zh": "美國"
     }
    ]
   },
@@ -35,17 +38,20 @@
    "partner": "い",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "イギリス",
      "romaji": "igirisu",
-     "meaning": "the UK"
+     "meaning": "the UK",
+     "meaning_zh": "英國"
     },
     {
      "word": "インターネット",
      "romaji": "intaanetto",
-     "meaning": "internet"
+     "meaning": "internet",
+     "meaning_zh": "網際網路"
     }
    ]
   },
@@ -60,12 +66,14 @@
     "フ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ウイスキー",
      "romaji": "uisukii",
-     "meaning": "whisky"
+     "meaning": "whisky",
+     "meaning_zh": "威士忌"
     }
    ]
   },
@@ -79,17 +87,20 @@
     "工"
    ],
    "note": "工 is the kanji for craft",
+   "note_zh": "長得像漢字「工」",
    "audio": null,
    "examples": [
     {
      "word": "エレベーター",
      "romaji": "erebeetaa",
-     "meaning": "elevator"
+     "meaning": "elevator",
+     "meaning_zh": "電梯"
     },
     {
      "word": "エアコン",
      "romaji": "eakon",
-     "meaning": "air conditioner"
+     "meaning": "air conditioner",
+     "meaning_zh": "冷氣"
     }
    ]
   },
@@ -101,12 +112,14 @@
    "partner": "お",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "オレンジ",
      "romaji": "orenji",
-     "meaning": "orange"
+     "meaning": "orange",
+     "meaning_zh": "柳橙"
     }
    ]
   },
@@ -120,17 +133,20 @@
     "力"
    ],
    "note": "力 is the kanji for power",
+   "note_zh": "長得像漢字「力」",
    "audio": null,
    "examples": [
     {
      "word": "カメラ",
      "romaji": "kamera",
-     "meaning": "camera"
+     "meaning": "camera",
+     "meaning_zh": "相機"
     },
     {
      "word": "カード",
      "romaji": "kaado",
-     "meaning": "card"
+     "meaning": "card",
+     "meaning_zh": "卡片"
     }
    ]
   },
@@ -142,17 +158,20 @@
    "partner": "き",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ケーキ",
      "romaji": "keeki",
-     "meaning": "cake"
+     "meaning": "cake",
+     "meaning_zh": "蛋糕"
     },
     {
      "word": "キロ",
      "romaji": "kiro",
-     "meaning": "kilo"
+     "meaning": "kilo",
+     "meaning_zh": "公斤；公里"
     }
    ]
   },
@@ -167,17 +186,20 @@
     "タ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "タクシー",
      "romaji": "takushii",
-     "meaning": "taxi"
+     "meaning": "taxi",
+     "meaning_zh": "計程車"
     },
     {
      "word": "クーポン",
      "romaji": "kuupon",
-     "meaning": "coupon"
+     "meaning": "coupon",
+     "meaning_zh": "優惠券"
     }
    ]
   },
@@ -191,17 +213,20 @@
     "ク"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ケーキ",
      "romaji": "keeki",
-     "meaning": "cake"
+     "meaning": "cake",
+     "meaning_zh": "蛋糕"
     },
     {
      "word": "チケット",
      "romaji": "chiketto",
-     "meaning": "ticket"
+     "meaning": "ticket",
+     "meaning_zh": "票"
     }
    ]
   },
@@ -216,17 +241,20 @@
     "ロ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "コーヒー",
      "romaji": "koohii",
-     "meaning": "coffee"
+     "meaning": "coffee",
+     "meaning_zh": "咖啡"
     },
     {
      "word": "コンビニ",
      "romaji": "konbini",
-     "meaning": "convenience store"
+     "meaning": "convenience store",
+     "meaning_zh": "便利商店"
     }
    ]
   },
@@ -240,17 +268,20 @@
     "セ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "サラダ",
      "romaji": "sarada",
-     "meaning": "salad"
+     "meaning": "salad",
+     "meaning_zh": "沙拉"
     },
     {
      "word": "サイズ",
      "romaji": "saizu",
-     "meaning": "size"
+     "meaning": "size",
+     "meaning_zh": "尺寸"
     }
    ]
   },
@@ -264,17 +295,20 @@
     "ツ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "タクシー",
      "romaji": "takushii",
-     "meaning": "taxi"
+     "meaning": "taxi",
+     "meaning_zh": "計程車"
     },
     {
      "word": "シャツ",
      "romaji": "shatsu",
-     "meaning": "shirt"
+     "meaning": "shirt",
+     "meaning_zh": "襯衫"
     }
    ]
   },
@@ -288,17 +322,20 @@
     "ヌ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "バス",
      "romaji": "basu",
-     "meaning": "bus"
+     "meaning": "bus",
+     "meaning_zh": "公車"
     },
     {
      "word": "スープ",
      "romaji": "suupu",
-     "meaning": "soup"
+     "meaning": "soup",
+     "meaning_zh": "湯"
     }
    ]
   },
@@ -312,17 +349,20 @@
     "サ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "セット",
      "romaji": "setto",
-     "meaning": "set meal"
+     "meaning": "set meal",
+     "meaning_zh": "套餐"
     },
     {
      "word": "セール",
      "romaji": "seeru",
-     "meaning": "sale"
+     "meaning": "sale",
+     "meaning_zh": "特賣"
     }
    ]
   },
@@ -337,17 +377,20 @@
     "リ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ソース",
      "romaji": "soosu",
-     "meaning": "sauce"
+     "meaning": "sauce",
+     "meaning_zh": "醬料"
     },
     {
      "word": "ソフトクリーム",
      "romaji": "sofuto kuriimu",
-     "meaning": "soft-serve ice cream"
+     "meaning": "soft-serve ice cream",
+     "meaning_zh": "霜淇淋"
     }
    ]
   },
@@ -361,17 +404,20 @@
     "ク"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "タクシー",
      "romaji": "takushii",
-     "meaning": "taxi"
+     "meaning": "taxi",
+     "meaning_zh": "計程車"
     },
     {
      "word": "タオル",
      "romaji": "taoru",
-     "meaning": "towel"
+     "meaning": "towel",
+     "meaning_zh": "毛巾"
     }
    ]
   },
@@ -385,17 +431,20 @@
     "テ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "チーズ",
      "romaji": "chiizu",
-     "meaning": "cheese"
+     "meaning": "cheese",
+     "meaning_zh": "起司"
     },
     {
      "word": "チケット",
      "romaji": "chiketto",
-     "meaning": "ticket"
+     "meaning": "ticket",
+     "meaning_zh": "票"
     }
    ]
   },
@@ -409,17 +458,20 @@
     "シ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ツアー",
      "romaji": "tsuaa",
-     "meaning": "tour"
+     "meaning": "tour",
+     "meaning_zh": "旅行團"
     },
     {
      "word": "シャツ",
      "romaji": "shatsu",
-     "meaning": "shirt"
+     "meaning": "shirt",
+     "meaning_zh": "襯衫"
     }
    ]
   },
@@ -433,17 +485,20 @@
     "チ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ホテル",
      "romaji": "hoteru",
-     "meaning": "hotel"
+     "meaning": "hotel",
+     "meaning_zh": "飯店"
     },
     {
      "word": "テーブル",
      "romaji": "teeburu",
-     "meaning": "table"
+     "meaning": "table",
+     "meaning_zh": "桌子"
     }
    ]
   },
@@ -455,17 +510,20 @@
    "partner": "と",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "トイレ",
      "romaji": "toire",
-     "meaning": "toilet"
+     "meaning": "toilet",
+     "meaning_zh": "洗手間"
     },
     {
      "word": "トマト",
      "romaji": "tomato",
-     "meaning": "tomato"
+     "meaning": "tomato",
+     "meaning_zh": "番茄"
     }
    ]
   },
@@ -477,17 +535,20 @@
    "partner": "な",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "バナナ",
      "romaji": "banana",
-     "meaning": "banana"
+     "meaning": "banana",
+     "meaning_zh": "香蕉"
     },
     {
      "word": "ナイフ",
      "romaji": "naifu",
-     "meaning": "knife"
+     "meaning": "knife",
+     "meaning_zh": "刀子"
     }
    ]
   },
@@ -501,17 +562,20 @@
     "二"
    ],
    "note": "二 is the kanji for two",
+   "note_zh": "長得像漢字「二」",
    "audio": null,
    "examples": [
     {
      "word": "メニュー",
      "romaji": "menyuu",
-     "meaning": "menu"
+     "meaning": "menu",
+     "meaning_zh": "菜單"
     },
     {
      "word": "テニス",
      "romaji": "tenisu",
-     "meaning": "tennis"
+     "meaning": "tennis",
+     "meaning_zh": "網球"
     }
    ]
   },
@@ -526,12 +590,14 @@
     "メ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ヌードル",
      "romaji": "nuudoru",
-     "meaning": "noodles"
+     "meaning": "noodles",
+     "meaning_zh": "麵"
     }
    ]
   },
@@ -543,17 +609,20 @@
    "partner": "ね",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ネット",
      "romaji": "netto",
-     "meaning": "internet"
+     "meaning": "internet",
+     "meaning_zh": "網路"
     },
     {
      "word": "ネクタイ",
      "romaji": "nekutai",
-     "meaning": "necktie"
+     "meaning": "necktie",
+     "meaning_zh": "領帶"
     }
    ]
   },
@@ -565,17 +634,20 @@
    "partner": "の",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ノート",
      "romaji": "nooto",
-     "meaning": "notebook"
+     "meaning": "notebook",
+     "meaning_zh": "筆記本"
     },
     {
      "word": "ピアノ",
      "romaji": "piano",
-     "meaning": "piano"
+     "meaning": "piano",
+     "meaning_zh": "鋼琴"
     }
    ]
   },
@@ -589,17 +661,20 @@
     "八"
    ],
    "note": "八 is the kanji for eight",
+   "note_zh": "長得像漢字「八」",
    "audio": null,
    "examples": [
     {
      "word": "ハンバーガー",
      "romaji": "hanbaagaa",
-     "meaning": "hamburger"
+     "meaning": "hamburger",
+     "meaning_zh": "漢堡"
     },
     {
      "word": "ハム",
      "romaji": "hamu",
-     "meaning": "ham"
+     "meaning": "ham",
+     "meaning_zh": "火腿"
     }
    ]
   },
@@ -611,17 +686,20 @@
    "partner": "ひ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "コーヒー",
      "romaji": "koohii",
-     "meaning": "coffee"
+     "meaning": "coffee",
+     "meaning_zh": "咖啡"
     },
     {
      "word": "ヒーター",
      "romaji": "hiitaa",
-     "meaning": "heater"
+     "meaning": "heater",
+     "meaning_zh": "暖氣機"
     }
    ]
   },
@@ -636,17 +714,20 @@
     "ウ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ナイフ",
      "romaji": "naifu",
-     "meaning": "knife"
+     "meaning": "knife",
+     "meaning_zh": "刀子"
     },
     {
      "word": "フォーク",
      "romaji": "fooku",
-     "meaning": "fork"
+     "meaning": "fork",
+     "meaning_zh": "叉子"
     }
    ]
   },
@@ -660,12 +741,14 @@
     "へ"
    ],
    "note": "Same shape as hiragana へ",
+   "note_zh": "和平假名 へ 形狀相同",
    "audio": null,
    "examples": [
     {
      "word": "ヘルメット",
      "romaji": "herumetto",
-     "meaning": "helmet"
+     "meaning": "helmet",
+     "meaning_zh": "安全帽"
     }
    ]
   },
@@ -677,17 +760,20 @@
    "partner": "ほ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ホテル",
      "romaji": "hoteru",
-     "meaning": "hotel"
+     "meaning": "hotel",
+     "meaning_zh": "飯店"
     },
     {
      "word": "ホーム",
      "romaji": "hoomu",
-     "meaning": "train platform"
+     "meaning": "train platform",
+     "meaning_zh": "月台"
     }
    ]
   },
@@ -701,17 +787,20 @@
     "ア"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "トマト",
      "romaji": "tomato",
-     "meaning": "tomato"
+     "meaning": "tomato",
+     "meaning_zh": "番茄"
     },
     {
      "word": "マップ",
      "romaji": "mappu",
-     "meaning": "map"
+     "meaning": "map",
+     "meaning_zh": "地圖"
     }
    ]
   },
@@ -723,12 +812,14 @@
    "partner": "み",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ミルク",
      "romaji": "miruku",
-     "meaning": "milk"
+     "meaning": "milk",
+     "meaning_zh": "牛奶"
     }
    ]
   },
@@ -740,17 +831,20 @@
    "partner": "む",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ハム",
      "romaji": "hamu",
-     "meaning": "ham"
+     "meaning": "ham",
+     "meaning_zh": "火腿"
     },
     {
      "word": "ゲーム",
      "romaji": "geemu",
-     "meaning": "game"
+     "meaning": "game",
+     "meaning_zh": "遊戲"
     }
    ]
   },
@@ -764,17 +858,20 @@
     "ヌ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "メニュー",
      "romaji": "menyuu",
-     "meaning": "menu"
+     "meaning": "menu",
+     "meaning_zh": "菜單"
     },
     {
      "word": "ラーメン",
      "romaji": "raamen",
-     "meaning": "ramen"
+     "meaning": "ramen",
+     "meaning_zh": "拉麵"
     }
    ]
   },
@@ -786,17 +883,20 @@
    "partner": "も",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "レモン",
      "romaji": "remon",
-     "meaning": "lemon"
+     "meaning": "lemon",
+     "meaning_zh": "檸檬"
     },
     {
      "word": "モール",
      "romaji": "mooru",
-     "meaning": "shopping mall"
+     "meaning": "shopping mall",
+     "meaning_zh": "購物中心"
     }
    ]
   },
@@ -808,17 +908,20 @@
    "partner": "や",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ダイヤ",
      "romaji": "daiya",
-     "meaning": "train timetable"
+     "meaning": "train timetable",
+     "meaning_zh": "列車時刻表"
     },
     {
      "word": "タイヤ",
      "romaji": "taiya",
-     "meaning": "tyre"
+     "meaning": "tyre",
+     "meaning_zh": "輪胎"
     }
    ]
   },
@@ -833,12 +936,14 @@
     "ヨ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ユニフォーム",
      "romaji": "yunifoomu",
-     "meaning": "uniform"
+     "meaning": "uniform",
+     "meaning_zh": "制服"
     }
    ]
   },
@@ -852,12 +957,14 @@
     "ユ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ヨーグルト",
      "romaji": "yooguruto",
-     "meaning": "yogurt"
+     "meaning": "yogurt",
+     "meaning_zh": "優格"
     }
    ]
   },
@@ -869,17 +976,20 @@
    "partner": "ら",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ラーメン",
      "romaji": "raamen",
-     "meaning": "ramen"
+     "meaning": "ramen",
+     "meaning_zh": "拉麵"
     },
     {
      "word": "カラオケ",
      "romaji": "karaoke",
-     "meaning": "karaoke"
+     "meaning": "karaoke",
+     "meaning_zh": "卡拉OK"
     }
    ]
   },
@@ -894,12 +1004,14 @@
     "り"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "リモコン",
      "romaji": "rimokon",
-     "meaning": "remote control"
+     "meaning": "remote control",
+     "meaning_zh": "遙控器"
     }
    ]
   },
@@ -913,17 +1025,20 @@
     "レ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ビール",
      "romaji": "biiru",
-     "meaning": "beer"
+     "meaning": "beer",
+     "meaning_zh": "啤酒"
     },
     {
      "word": "ホテル",
      "romaji": "hoteru",
-     "meaning": "hotel"
+     "meaning": "hotel",
+     "meaning_zh": "飯店"
     }
    ]
   },
@@ -937,17 +1052,20 @@
     "ル"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "トイレ",
      "romaji": "toire",
-     "meaning": "toilet"
+     "meaning": "toilet",
+     "meaning_zh": "洗手間"
     },
     {
      "word": "レストラン",
      "romaji": "resutoran",
-     "meaning": "restaurant"
+     "meaning": "restaurant",
+     "meaning_zh": "餐廳"
     }
    ]
   },
@@ -962,12 +1080,14 @@
     "口"
    ],
    "note": "口 is the kanji for mouth",
+   "note_zh": "長得像漢字「口」",
    "audio": null,
    "examples": [
     {
      "word": "ロッカー",
      "romaji": "rokkaa",
-     "meaning": "locker"
+     "meaning": "locker",
+     "meaning_zh": "置物櫃"
     }
    ]
   },
@@ -982,17 +1102,20 @@
     "フ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ワイン",
      "romaji": "wain",
-     "meaning": "wine"
+     "meaning": "wine",
+     "meaning_zh": "葡萄酒"
     },
     {
      "word": "ワイファイ",
      "romaji": "waifai",
-     "meaning": "Wi-Fi"
+     "meaning": "Wi-Fi",
+     "meaning_zh": "Wi-Fi無線網路"
     }
    ]
   },
@@ -1004,6 +1127,7 @@
    "partner": "を",
    "look_alike": [],
    "note": "Rarely used in katakana",
+   "note_zh": "片假名中很少使用",
    "audio": null,
    "examples": []
   },
@@ -1017,17 +1141,20 @@
     "ソ"
    ],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "パン",
      "romaji": "pan",
-     "meaning": "bread"
+     "meaning": "bread",
+     "meaning_zh": "麵包"
     },
     {
      "word": "ワイン",
      "romaji": "wain",
-     "meaning": "wine"
+     "meaning": "wine",
+     "meaning_zh": "葡萄酒"
     }
    ]
   },
@@ -1039,17 +1166,20 @@
    "partner": "が",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ガイド",
      "romaji": "gaido",
-     "meaning": "guide"
+     "meaning": "guide",
+     "meaning_zh": "導遊；指南"
     },
     {
      "word": "ガム",
      "romaji": "gamu",
-     "meaning": "chewing gum"
+     "meaning": "chewing gum",
+     "meaning_zh": "口香糖"
     }
    ]
   },
@@ -1061,12 +1191,14 @@
    "partner": "ぎ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ギター",
      "romaji": "gitaa",
-     "meaning": "guitar"
+     "meaning": "guitar",
+     "meaning_zh": "吉他"
     }
    ]
   },
@@ -1078,12 +1210,14 @@
    "partner": "ぐ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "グラス",
      "romaji": "gurasu",
-     "meaning": "glass"
+     "meaning": "glass",
+     "meaning_zh": "玻璃杯"
     }
    ]
   },
@@ -1095,12 +1229,14 @@
    "partner": "げ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ゲーム",
      "romaji": "geemu",
-     "meaning": "game"
+     "meaning": "game",
+     "meaning_zh": "遊戲"
     }
    ]
   },
@@ -1112,12 +1248,14 @@
    "partner": "ご",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ゴミ",
      "romaji": "gomi",
-     "meaning": "rubbish, trash"
+     "meaning": "rubbish, trash",
+     "meaning_zh": "垃圾"
     }
    ]
   },
@@ -1129,12 +1267,14 @@
    "partner": "ざ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ピザ",
      "romaji": "piza",
-     "meaning": "pizza"
+     "meaning": "pizza",
+     "meaning_zh": "披薩"
     }
    ]
   },
@@ -1146,17 +1286,20 @@
    "partner": "じ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "レジ",
      "romaji": "reji",
-     "meaning": "cash register"
+     "meaning": "cash register",
+     "meaning_zh": "收銀台"
     },
     {
      "word": "ジュース",
      "romaji": "juusu",
-     "meaning": "juice"
+     "meaning": "juice",
+     "meaning_zh": "果汁"
     }
    ]
   },
@@ -1168,17 +1311,20 @@
    "partner": "ず",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "チーズ",
      "romaji": "chiizu",
-     "meaning": "cheese"
+     "meaning": "cheese",
+     "meaning_zh": "起司"
     },
     {
      "word": "サイズ",
      "romaji": "saizu",
-     "meaning": "size"
+     "meaning": "size",
+     "meaning_zh": "尺寸"
     }
    ]
   },
@@ -1190,12 +1336,14 @@
    "partner": "ぜ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ゼロ",
      "romaji": "zero",
-     "meaning": "zero"
+     "meaning": "zero",
+     "meaning_zh": "零"
     }
    ]
   },
@@ -1207,12 +1355,14 @@
    "partner": "ぞ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ゾーン",
      "romaji": "zoon",
-     "meaning": "zone"
+     "meaning": "zone",
+     "meaning_zh": "區域"
     }
    ]
   },
@@ -1224,17 +1374,20 @@
    "partner": "だ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "サラダ",
      "romaji": "sarada",
-     "meaning": "salad"
+     "meaning": "salad",
+     "meaning_zh": "沙拉"
     },
     {
      "word": "ダイヤ",
      "romaji": "daiya",
-     "meaning": "train timetable"
+     "meaning": "train timetable",
+     "meaning_zh": "列車時刻表"
     }
    ]
   },
@@ -1246,6 +1399,7 @@
    "partner": "ぢ",
    "look_alike": [],
    "note": "Rarely used; ジ is the usual spelling",
+   "note_zh": "很少使用，通常寫成 ジ",
    "audio": null,
    "examples": []
   },
@@ -1257,6 +1411,7 @@
    "partner": "づ",
    "look_alike": [],
    "note": "Rarely used; ズ is the usual spelling",
+   "note_zh": "很少使用，通常寫成 ズ",
    "audio": null,
    "examples": []
   },
@@ -1268,12 +1423,14 @@
    "partner": "で",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "デパート",
      "romaji": "depaato",
-     "meaning": "department store"
+     "meaning": "department store",
+     "meaning_zh": "百貨公司"
     }
    ]
   },
@@ -1285,17 +1442,20 @@
    "partner": "ど",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ドア",
      "romaji": "doa",
-     "meaning": "door"
+     "meaning": "door",
+     "meaning_zh": "門"
     },
     {
      "word": "ドリンク",
      "romaji": "dorinku",
-     "meaning": "drink"
+     "meaning": "drink",
+     "meaning_zh": "飲料"
     }
    ]
   },
@@ -1307,17 +1467,20 @@
    "partner": "ば",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "バス",
      "romaji": "basu",
-     "meaning": "bus"
+     "meaning": "bus",
+     "meaning_zh": "公車"
     },
     {
      "word": "バナナ",
      "romaji": "banana",
-     "meaning": "banana"
+     "meaning": "banana",
+     "meaning_zh": "香蕉"
     }
    ]
   },
@@ -1329,12 +1492,14 @@
    "partner": "び",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ビール",
      "romaji": "biiru",
-     "meaning": "beer"
+     "meaning": "beer",
+     "meaning_zh": "啤酒"
     }
    ]
   },
@@ -1346,12 +1511,14 @@
    "partner": "ぶ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "テーブル",
      "romaji": "teeburu",
-     "meaning": "table"
+     "meaning": "table",
+     "meaning_zh": "桌子"
     }
    ]
   },
@@ -1363,12 +1530,14 @@
    "partner": "べ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ベッド",
      "romaji": "beddo",
-     "meaning": "bed"
+     "meaning": "bed",
+     "meaning_zh": "床"
     }
    ]
   },
@@ -1380,12 +1549,14 @@
    "partner": "ぼ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ボタン",
      "romaji": "botan",
-     "meaning": "button"
+     "meaning": "button",
+     "meaning_zh": "按鈕"
     }
    ]
   },
@@ -1397,17 +1568,20 @@
    "partner": "ぱ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "パン",
      "romaji": "pan",
-     "meaning": "bread"
+     "meaning": "bread",
+     "meaning_zh": "麵包"
     },
     {
      "word": "パスポート",
      "romaji": "pasupooto",
-     "meaning": "passport"
+     "meaning": "passport",
+     "meaning_zh": "護照"
     }
    ]
   },
@@ -1419,12 +1593,14 @@
    "partner": "ぴ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ピザ",
      "romaji": "piza",
-     "meaning": "pizza"
+     "meaning": "pizza",
+     "meaning_zh": "披薩"
     }
    ]
   },
@@ -1436,12 +1612,14 @@
    "partner": "ぷ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "スープ",
      "romaji": "suupu",
-     "meaning": "soup"
+     "meaning": "soup",
+     "meaning_zh": "湯"
     }
    ]
   },
@@ -1453,12 +1631,14 @@
    "partner": "ぺ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ペン",
      "romaji": "pen",
-     "meaning": "pen"
+     "meaning": "pen",
+     "meaning_zh": "筆"
     }
    ]
   },
@@ -1470,17 +1650,20 @@
    "partner": "ぽ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ポテト",
      "romaji": "poteto",
-     "meaning": "fries, potato"
+     "meaning": "fries, potato",
+     "meaning_zh": "薯條；馬鈴薯"
     },
     {
      "word": "パスポート",
      "romaji": "pasupooto",
-     "meaning": "passport"
+     "meaning": "passport",
+     "meaning_zh": "護照"
     }
    ]
   },
@@ -1492,12 +1675,14 @@
    "partner": "きゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "キャンセル",
      "romaji": "kyanseru",
-     "meaning": "cancel"
+     "meaning": "cancel",
+     "meaning_zh": "取消"
     }
    ]
   },
@@ -1509,12 +1694,14 @@
    "partner": "きゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "バーベキュー",
      "romaji": "baabekyuu",
-     "meaning": "barbecue"
+     "meaning": "barbecue",
+     "meaning_zh": "烤肉"
     }
    ]
   },
@@ -1526,6 +1713,7 @@
    "partner": "きょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1537,17 +1725,20 @@
    "partner": "しゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "シャワー",
      "romaji": "shawaa",
-     "meaning": "shower"
+     "meaning": "shower",
+     "meaning_zh": "淋浴"
     },
     {
      "word": "シャツ",
      "romaji": "shatsu",
-     "meaning": "shirt"
+     "meaning": "shirt",
+     "meaning_zh": "襯衫"
     }
    ]
   },
@@ -1559,12 +1750,14 @@
    "partner": "しゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "シュークリーム",
      "romaji": "shuukuriimu",
-     "meaning": "cream puff"
+     "meaning": "cream puff",
+     "meaning_zh": "泡芙"
     }
    ]
   },
@@ -1576,12 +1769,14 @@
    "partner": "しょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ショッピング",
      "romaji": "shoppingu",
-     "meaning": "shopping"
+     "meaning": "shopping",
+     "meaning_zh": "購物"
     }
    ]
   },
@@ -1593,12 +1788,14 @@
    "partner": "ちゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "チャージ",
      "romaji": "chaaji",
-     "meaning": "top up (IC card)"
+     "meaning": "top up (IC card)",
+     "meaning_zh": "儲值（IC卡）"
     }
    ]
   },
@@ -1610,12 +1807,14 @@
    "partner": "ちゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "チューハイ",
      "romaji": "chuuhai",
-     "meaning": "shochu highball"
+     "meaning": "shochu highball",
+     "meaning_zh": "燒酎調酒"
     }
    ]
   },
@@ -1627,12 +1826,14 @@
    "partner": "ちょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "チョコレート",
      "romaji": "chokoreeto",
-     "meaning": "chocolate"
+     "meaning": "chocolate",
+     "meaning_zh": "巧克力"
     }
    ]
   },
@@ -1644,6 +1845,7 @@
    "partner": "にゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1655,17 +1857,20 @@
    "partner": "にゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "メニュー",
      "romaji": "menyuu",
-     "meaning": "menu"
+     "meaning": "menu",
+     "meaning_zh": "菜單"
     },
     {
      "word": "ニュース",
      "romaji": "nyuusu",
-     "meaning": "news"
+     "meaning": "news",
+     "meaning_zh": "新聞"
     }
    ]
   },
@@ -1677,6 +1882,7 @@
    "partner": "にょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1688,6 +1894,7 @@
    "partner": "ひゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1699,6 +1906,7 @@
    "partner": "ひゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1710,6 +1918,7 @@
    "partner": "ひょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1721,6 +1930,7 @@
    "partner": "みゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1732,12 +1942,14 @@
    "partner": "みゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ミュージアム",
      "romaji": "myuujiamu",
-     "meaning": "museum"
+     "meaning": "museum",
+     "meaning_zh": "博物館"
     }
    ]
   },
@@ -1749,6 +1961,7 @@
    "partner": "みょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1760,6 +1973,7 @@
    "partner": "りゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1771,12 +1985,14 @@
    "partner": "りゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "リュック",
      "romaji": "ryukku",
-     "meaning": "backpack"
+     "meaning": "backpack",
+     "meaning_zh": "背包"
     }
    ]
   },
@@ -1788,6 +2004,7 @@
    "partner": "りょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1799,12 +2016,14 @@
    "partner": "ぎゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ギャラリー",
      "romaji": "gyararii",
-     "meaning": "gallery"
+     "meaning": "gallery",
+     "meaning_zh": "畫廊"
     }
    ]
   },
@@ -1816,6 +2035,7 @@
    "partner": "ぎゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1827,6 +2047,7 @@
    "partner": "ぎょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1838,17 +2059,20 @@
    "partner": "じゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ジャケット",
      "romaji": "jaketto",
-     "meaning": "jacket"
+     "meaning": "jacket",
+     "meaning_zh": "外套"
     },
     {
      "word": "ジャム",
      "romaji": "jamu",
-     "meaning": "jam"
+     "meaning": "jam",
+     "meaning_zh": "果醬"
     }
    ]
   },
@@ -1860,12 +2084,14 @@
    "partner": "じゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ジュース",
      "romaji": "juusu",
-     "meaning": "juice"
+     "meaning": "juice",
+     "meaning_zh": "果汁"
     }
    ]
   },
@@ -1877,12 +2103,14 @@
    "partner": "じょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ジョギング",
      "romaji": "jogingu",
-     "meaning": "jogging"
+     "meaning": "jogging",
+     "meaning_zh": "慢跑"
     }
    ]
   },
@@ -1894,6 +2122,7 @@
    "partner": "びゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1905,12 +2134,14 @@
    "partner": "びゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": [
     {
      "word": "ビュッフェ",
      "romaji": "byuffe",
-     "meaning": "buffet"
+     "meaning": "buffet",
+     "meaning_zh": "自助餐"
     }
    ]
   },
@@ -1922,6 +2153,7 @@
    "partner": "びょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1933,6 +2165,7 @@
    "partner": "ぴゃ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1944,6 +2177,7 @@
    "partner": "ぴゅ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   },
@@ -1955,6 +2189,7 @@
    "partner": "ぴょ",
    "look_alike": [],
    "note": "",
+   "note_zh": "",
    "audio": null,
    "examples": []
   }

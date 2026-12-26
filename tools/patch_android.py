@@ -1,6 +1,6 @@
 """Adjust the Android files that `flutter create` generates during the CI build.
 
-- App name shown on the phone
+- App name (English and Chinese) and icon shown on the phone
 - Lets the app find the phone's text-to-speech engine and open web links
   (both needed on Android 11+)
 - Signs release builds with the shared key from the KANA_KEYSTORE file, so
@@ -9,9 +9,12 @@
   only called from native code (it broke saving progress)
 """
 import re
+import shutil
 from pathlib import Path
 
-APP_NAME = "Kana Cards"
+# Short, so the phone shows the whole name under the icon.
+APP_NAME = "Kana Journey"
+APP_NAME_ZH = "假名之旅"
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 text = manifest.read_text(encoding="utf-8")
@@ -26,9 +29,19 @@ if "TTS_SERVICE" not in text:
     else:
         text = text.replace("</manifest>", "    <queries>\n        " + tts + "\n    </queries>\n</manifest>", 1)
 
-text = re.sub(r'android:label="[^"]*"', f'android:label="{APP_NAME}"', text, count=1)
+text = re.sub(r'android:label="[^"]*"', 'android:label="@string/app_name"', text, count=1)
 manifest.write_text(text, encoding="utf-8")
 print(text)
+
+res = Path("android/app/src/main/res")
+for folder, name in (("values", APP_NAME), ("values-zh", APP_NAME_ZH)):
+    f = res / folder / "strings.xml"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                 f'    <string name="app_name">{name}</string>\n</resources>\n', encoding="utf-8")
+
+# Icon files, made from Mergelore's icon plus a kana tag.
+shutil.copytree("branding/res", res, dirs_exist_ok=True)
 
 # Flutter's Gradle plugin picks up android/app/proguard-rules.pro automatically.
 rules = Path("android/app/proguard-rules.pro")

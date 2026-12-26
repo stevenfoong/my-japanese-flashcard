@@ -3,7 +3,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../heroes.dart';
 import '../services/app_state.dart';
+import '../strings.dart';
 import '../theme.dart';
+import '../widgets.dart';
 
 /// First launch: choose whether Finn or Mira leads the way.
 /// Also opened from Settings, where [fromSettings] shows a back button.
@@ -38,15 +40,22 @@ class _HeroPickScreenState extends State<HeroPickScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('MERGELORE · A SIDE JOURNEY',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2, color: c.amber)),
+                  if (widget.fromSettings) ...[
+                    const Align(alignment: Alignment.centerLeft, child: BackSquare()),
+                    const SizedBox(height: 14),
+                  ],
+                  Text(context.tr('MERGELORE · KANA JOURNEY', '合成傳說 · 假名之旅'),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2, color: c.gold)),
                   const SizedBox(height: 10),
-                  const Text("Who's leading the way?",
-                      style: TextStyle(fontSize: 28, height: 1.2, fontWeight: FontWeight.w700)),
+                  Text(context.tr("Who's leading the way?", '由誰帶路？'),
+                      style: const TextStyle(fontSize: 28, height: 1.2, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 10),
                   Text(
-                    'Beyond the Veil lies a realm whose signs no one in the party can read. '
-                    'Finn and Mira will learn them with you.',
+                    context.tr(
+                      'Beyond the Veil lies a realm whose signs no one in the party can read. '
+                          'Finn and Mira will learn them with you.',
+                      '帷幕之外有一個異境，那裡的文字隊伍裡沒有人看得懂。芬恩和米拉會跟你一起學。',
+                    ),
                     style: TextStyle(fontSize: 14, height: 1.55, color: c.muted),
                   ),
                   const SizedBox(height: 18),
@@ -61,27 +70,25 @@ class _HeroPickScreenState extends State<HeroPickScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'The other one travels along and cheers you on. You can switch any time in Settings.',
+                    context.tr('The other one travels along and cheers you on. You can switch any time in Settings.',
+                        '另一位也會同行，為你加油。隨時可以在設定裡更換。'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12, height: 1.5, color: c.muted),
                   ),
                   const SizedBox(height: 24),
-                  FilledButton(
-                    onPressed: _confirm,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      backgroundColor: c.inverse,
-                      foregroundColor: c.onInverse,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, fontFamily: 'MPlusRounded'),
-                    ),
-                    child: Text(widget.fromSettings ? 'Travel with ${pick.name}' : 'Set out with ${pick.name}'),
+                  PlateButton(
+                    onTap: _confirm,
+                    height: 54,
+                    label: widget.fromSettings
+                        ? context.tr('Travel with ${pick.name(context)}', '和${pick.name(context)}同行')
+                        : context.tr('Set out with ${pick.name(context)}', '和${pick.name(context)}一起出發'),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
                     onPressed: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
-                    child: Text('Made by Barehand · from the world of Mergelore',
-                        style: TextStyle(fontSize: 12, color: c.blue, decoration: TextDecoration.underline)),
+                    child: Text(context.tr('Made by Barehand · from the world of Mergelore', '由 Barehand 製作 · 來自《合成傳說》的世界'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12, color: c.gold, decoration: TextDecoration.underline)),
                   ),
                 ],
               ),
@@ -107,12 +114,12 @@ class _HeroCard extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${hero.name}, ${hero.role}',
+      label: '${hero.name(context)}, ${hero.role(context)}',
       child: Material(
         color: c.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: selected ? accent : c.line, width: 3),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: selected ? c.rim : c.line, width: 3),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -133,20 +140,20 @@ class _HeroCard extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(hero.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                          child: Text(hero.name(context), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                         ),
                         if (selected)
                           Container(
                             width: 24,
                             height: 24,
-                            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-                            child: Icon(Icons.check_rounded, size: 16, color: c.onAccent),
+                            decoration: BoxDecoration(color: c.rim, shape: BoxShape.circle),
+                            child: Icon(Icons.check_rounded, size: 16, color: Parchment.ink),
                           ),
                       ],
                     ),
-                    Text(hero.role, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accent)),
+                    Text(hero.role(context), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accent)),
                     const SizedBox(height: 3),
-                    Text(hero.blurb, style: TextStyle(fontSize: 12, height: 1.45, color: c.muted)),
+                    Text(hero.blurb(context), style: TextStyle(fontSize: 12, height: 1.45, color: c.muted)),
                   ],
                 ),
               ),

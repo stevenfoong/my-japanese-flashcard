@@ -5,6 +5,7 @@ import '../heroes.dart';
 
 import '../services/app_state.dart';
 import '../services/speech.dart';
+import '../strings.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'hero_pick_screen.dart';
@@ -32,15 +33,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           builder: (context, _) => ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
             children: [
-              const Row(
+              Row(
                 children: [
-                  BackSquare(),
-                  SizedBox(width: 10),
-                  Text('Settings', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  const BackSquare(),
+                  const SizedBox(width: 10),
+                  Text(context.tr('Settings', '設定'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
                 ],
               ),
               const SizedBox(height: 22),
-              const SectionLabel('Leading the way'),
+              SectionLabel(context.tr('Leading the way', '帶路的人')),
               Panel(
                 padding: EdgeInsets.zero,
                 child: ListTile(
@@ -51,25 +52,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: HeroPortrait(hero: HeroInfo.lead, mood: Mood.happy, width: 52, height: 52),
                     ),
                   ),
-                  title: Text('${HeroInfo.lead.name} · ${HeroInfo.lead.role}',
+                  title: Text('${HeroInfo.lead.name(context)} · ${HeroInfo.lead.role(context)}',
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                  subtitle: Text('${HeroInfo.partner.name} travels along and cheers you on',
+                  subtitle: Text(
+                      context.tr('${HeroInfo.partner.name(context)} travels along and cheers you on',
+                          '${HeroInfo.partner.name(context)}同行，為你加油'),
                       style: TextStyle(fontSize: 12, color: c.muted)),
-                  trailing: Text('Change', style: TextStyle(fontWeight: FontWeight.w700, color: c.blue)),
+                  trailing: Text(context.tr('Change', '更換'), style: TextStyle(fontWeight: FontWeight.w700, color: c.gold)),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const HeroPickScreen(fromSettings: true)),
                   ),
                 ),
               ),
               const SizedBox(height: 22),
-              const SectionLabel('Appearance'),
+              // Both names stay in their own language so either reader can find it.
+              const SectionLabel('Language · 語言'),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<String>(
+                  segments: [
+                    ButtonSegment(value: 'system', label: Text(context.tr('System', '跟隨系統'))),
+                    const ButtonSegment(value: 'en', label: Text('English')),
+                    const ButtonSegment(value: 'zh', label: Text('繁體中文')),
+                  ],
+                  selected: {state.language},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (s) => state.setLanguage(s.first),
+                ),
+              ),
+              const SizedBox(height: 22),
+              SectionLabel(context.tr('Appearance', '外觀')),
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<ThemeMode>(
-                  segments: const [
-                    ButtonSegment(value: ThemeMode.system, label: Text('System')),
-                    ButtonSegment(value: ThemeMode.light, label: Text('Light')),
-                    ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                  segments: [
+                    ButtonSegment(value: ThemeMode.system, label: Text(context.tr('System', '跟隨系統'))),
+                    ButtonSegment(value: ThemeMode.light, label: Text(context.tr('Day', '日間'))),
+                    ButtonSegment(value: ThemeMode.dark, label: Text(context.tr('Night', '夜間'))),
                   ],
                   selected: {state.themeMode},
                   showSelectedIcon: false,
@@ -77,42 +96,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 6),
-              Text("System follows your phone's light or dark setting",
+              Text(context.tr("System follows your phone's light or dark setting", '「跟隨系統」會依照手機的淺色或深色設定'),
                   style: TextStyle(fontSize: 12, color: c.muted)),
               const SizedBox(height: 22),
-              const SectionLabel('Sound'),
+              SectionLabel(context.tr('Sound', '聲音')),
               Panel(
                 padding: EdgeInsets.zero,
                 child: SwitchListTile(
-                  title: const Text('Play sound when a card flips',
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                  subtitle: Text('Turn off for quiet places', style: TextStyle(fontSize: 12, color: c.muted)),
+                  title: Text(context.tr('Play sound when a card flips', '翻牌時播放聲音'),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  subtitle: Text(context.tr('Turn off for quiet places', '在安靜的地方可以關掉'), style: TextStyle(fontSize: 12, color: c.muted)),
                   value: state.autoPlay,
                   onChanged: state.setAutoPlay,
                 ),
               ),
               const SizedBox(height: 22),
-              const SectionLabel('Offline voice'),
+              SectionLabel(context.tr('Offline voice', '離線語音')),
               Panel(
                 child: FutureBuilder<bool?>(
                   future: _voice,
                   builder: (context, snap) {
                     final installed = snap.data;
                     final status = snap.connectionState != ConnectionState.done
-                        ? 'Checking…'
+                        ? context.tr('Checking…', '檢查中…')
                         : installed == true
-                            ? 'Installed'
+                            ? context.tr('Installed', '已安裝')
                             : installed == false
-                                ? 'Not installed'
-                                : 'Could not check';
+                                ? context.tr('Not installed', '未安裝')
+                                : context.tr('Could not check', '無法檢查');
                     final color = installed == true ? c.green : c.amber;
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            const Expanded(
-                              child: Text('Japanese voice', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                            Expanded(
+                              child: Text(context.tr('Japanese voice', '日語語音'),
+                                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                             ),
                             Text(status, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: color)),
                           ],
@@ -120,12 +140,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         const SizedBox(height: 6),
                         Text(
                           Speech.voiceCredit != null
-                              ? 'Kana and example words use built-in recordings and always work offline. '
-                                  'The phone voice is only a backup for words without a recording.'
+                              ? context.tr(
+                                  'Kana and example words use built-in recordings and always work offline. '
+                                      'The phone voice is only a backup for words without a recording.',
+                                  '假名和例詞使用內建錄音，離線也能播放。手機語音只在沒有錄音時備用。')
                               : installed == true
-                                  ? 'Sounds will work without internet. Test it in airplane mode to be sure.'
-                                  : 'Sounds use your phone\'s text-to-speech. Open Android Settings, search for '
-                                      '"text-to-speech", and install the Japanese voice for the speech engine.',
+                                  ? context.tr('Sounds will work without internet. Test it in airplane mode to be sure.',
+                                      '沒有網路也能播放。可以開飛航模式測試看看。')
+                                  : context.tr(
+                                      'Sounds use your phone\'s text-to-speech. Open Android Settings, search for '
+                                          '"text-to-speech", and install the Japanese voice for the speech engine.',
+                                      '聲音使用手機的文字轉語音。請到 Android 設定搜尋「文字轉語音」，為語音引擎安裝日語語音。'),
                           style: TextStyle(fontSize: 13, color: c.muted),
                         ),
                         const SizedBox(height: 12),
@@ -134,12 +159,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             OutlinedButton.icon(
                               onPressed: () => Speech.speak('おちゃ'),
                               icon: const Icon(Icons.volume_up_rounded),
-                              label: const Text('Test: おちゃ'),
+                              label: Text(context.tr('Test: おちゃ', '測試：おちゃ')),
                             ),
                             const SizedBox(width: 8),
                             TextButton(
                               onPressed: () => setState(() => _voice = Speech.japaneseVoiceInstalled()),
-                              child: const Text('Check again'),
+                              child: Text(context.tr('Check again', '重新檢查')),
                             ),
                           ],
                         ),
@@ -149,46 +174,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 22),
-              const SectionLabel('Credits'),
+              SectionLabel(context.tr('Credits', '致謝')),
               Panel(
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
-                    const _CreditRow(
+                    _CreditRow(
                       name: 'Klee One',
-                      what: 'Font for the kana cards · Fontworks',
+                      what: context.tr('Font for the kana cards · Fontworks', '假名卡片字型 · Fontworks'),
                       license: 'SIL Open Font License 1.1',
                       first: true,
                     ),
-                    const _CreditRow(
-                      name: 'M PLUS Rounded 1c',
-                      what: 'App font · M+ Fonts Project',
+                    _CreditRow(
+                      name: 'Noto Sans TC',
+                      what: context.tr('App font · Adobe and Google', '介面字型 · Adobe 與 Google'),
                       license: 'SIL Open Font License 1.1',
                     ),
                     if (Speech.voiceCredit != null)
                       _CreditRow(
                         name: Speech.voiceCredit!,
-                        what: 'Voice for the kana and example words · VOICEVOX',
-                        license: 'Used under the VOICEVOX and No.7 terms of use',
+                        what: context.tr('Voice for the kana and example words · VOICEVOX', '假名與例詞的語音 · VOICEVOX'),
+                        license: context.tr('Used under the VOICEVOX and No.7 terms of use', '依 VOICEVOX 與 No.7 使用條款使用'),
                       )
                     else
-                      const _CreditRow(
-                        name: 'Sounds',
-                        what: "Your phone's Japanese text-to-speech voice",
-                        license: 'Provided by your phone',
+                      _CreditRow(
+                        name: context.tr('Sounds', '聲音'),
+                        what: context.tr("Your phone's Japanese text-to-speech voice", '手機的日語文字轉語音'),
+                        license: context.tr('Provided by your phone', '由手機提供'),
                       ),
-                    const _CreditRow(
-                      name: 'Finn, Mira and item art',
-                      what: 'From Mergelore',
+                    _CreditRow(
+                      name: context.tr('Finn, Mira, landscape and item art', '芬恩、米拉、風景與物品插圖'),
+                      what: context.tr('From Mergelore', '出自《合成傳說》'),
                       license: '© Barehand',
                     ),
                     ListTile(
                       shape: Border(top: BorderSide(color: c.line)),
-                      title: const Text('Open-source licenses', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                      title: Text(context.tr('Open-source licenses', '開放原始碼授權'),
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                       trailing: Icon(Icons.chevron_right_rounded, color: c.muted),
                       onTap: () => showLicensePage(
                         context: context,
-                        applicationName: 'Kana Cards',
+                        applicationName: context.tr(appNameEn, appNameZh),
                         applicationVersion: 'Build $buildNumber',
                       ),
                     ),
@@ -198,9 +224,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 18),
               Material(
                 color: c.inverse,
-                borderRadius: BorderRadius.circular(20),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: c.plateRim, width: 2),
+                ),
+                clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
                   onTap: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -210,10 +239,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Made by Barehand', style: TextStyle(fontSize: 12, color: c.onInverseMuted)),
-                              Text('From the world of Mergelore',
+                              Text(context.tr('Made by Barehand', '由 Barehand 製作'), style: TextStyle(fontSize: 12, color: c.onInverseMuted)),
+                              Text(context.tr('From the world of Mergelore', '來自《合成傳說》的世界'),
                                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.onInverse)),
-                              Text('barehandsgame.com', style: TextStyle(fontSize: 12, color: Color(0xFFF2C48D))),
+                              Text('barehandsgame.com', style: TextStyle(fontSize: 12, color: Plate.gold)),
                             ],
                           ),
                         ),
@@ -224,7 +253,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 18),
-              Center(child: Text('Kana Cards · build $buildNumber', style: TextStyle(fontSize: 12, color: c.muted))),
+              Center(child: Text('${context.tr(appNameEn, appNameZh)} · build $buildNumber', style: TextStyle(fontSize: 12, color: c.muted))),
             ],
           ),
         ),
