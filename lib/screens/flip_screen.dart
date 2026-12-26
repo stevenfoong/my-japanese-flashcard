@@ -488,114 +488,116 @@ class _CardBack extends StatelessWidget {
       child: _CardShell(
         child: LayoutBuilder(
           builder: (context, box) => SingleChildScrollView(
-          child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(card.front,
-                      style: TextStyle(fontFamily: kanaFont, fontSize: card.front.length > 1 ? 64 : 88, height: 1.1)),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                  Row(
+                    children: [
+                      Text(card.front,
+                          style:
+                              TextStyle(fontFamily: kanaFont, fontSize: card.front.length > 1 ? 64 : 88, height: 1.1)),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Flexible(
-                              child: Text(
-                                card.romaji,
-                                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: c.red, height: 1.1),
-                              ),
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    card.romaji,
+                                    style:
+                                        TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: c.red, height: 1.1),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                SpeakButton(
+                                    text: card.front,
+                                    background: c.red,
+                                    foreground: c.onAccent,
+                                    label: '${context.tr('Play', '播放')} ${card.romaji}'),
+                              ],
                             ),
-                            const SizedBox(width: 10),
-                            SpeakButton(
-                                text: card.front,
-                                background: c.red,
-                                foreground: c.onAccent,
-                                label: '${context.tr('Play', '播放')} ${card.romaji}'),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                for (var i = 0; i < AppState.masteryDays; i++)
+                                  Container(
+                                    width: 12,
+                                    height: 12,
+                                    margin: const EdgeInsets.only(right: 6),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: i < mastery ? c.green : Colors.transparent,
+                                      border: Border.all(color: i < mastery ? c.green : Parchment.edge, width: 2),
+                                    ),
+                                  ),
+                                Flexible(
+                                  child: Text(
+                                    mastery >= AppState.masteryDays
+                                        ? context.tr('Mastered', '已精通')
+                                        : context.tr('$mastery of ${AppState.masteryDays} days right',
+                                            '${AppState.masteryDays} 天中答對 $mastery 天'),
+                                    style: TextStyle(fontSize: 12, color: c.muted),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            for (var i = 0; i < AppState.masteryDays; i++)
-                              Container(
-                                width: 12,
-                                height: 12,
-                                margin: const EdgeInsets.only(right: 6),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: i < mastery ? c.green : Colors.transparent,
-                                  border: Border.all(color: i < mastery ? c.green : Parchment.edge, width: 2),
-                                ),
-                              ),
-                            Flexible(
-                              child: Text(
-                                mastery >= AppState.masteryDays
-                                    ? context.tr('Mastered', '已精通')
-                                    : context.tr('$mastery of ${AppState.masteryDays} days right',
-                                        '${AppState.masteryDays} 天中答對 $mastery 天'),
-                                style: TextStyle(fontSize: 12, color: c.muted),
-                              ),
-                            ),
-                          ],
+                      ),
+                    ],
+                  ),
+                  if (card.note.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(card.noteIn(context.isZh), style: TextStyle(fontSize: 13, color: c.muted)),
+                  ],
+                  const SizedBox(height: 14),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _InfoBox(
+                          bg: c.blueSoft,
+                          fg: c.blue,
+                          big: card.partner,
+                          title: partnerScript,
+                          sub: context.tr('same sound', '同一個音'),
+                        ),
+                      ),
+                      if (card.lookAlike.isNotEmpty) ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _InfoBox(
+                            bg: c.amberSoft,
+                            fg: c.amber,
+                            big: card.lookAlike.join(' '),
+                            title: context.tr("Don't mix up", '別混淆'),
+                            sub: '',
+                            icon: Icons.warning_amber_rounded,
+                          ),
                         ),
                       ],
-                    ),
+                    ],
                   ),
-                ],
-              ),
-              if (card.note.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Text(card.noteIn(context.isZh), style: TextStyle(fontSize: 13, color: c.muted)),
-              ],
-              const SizedBox(height: 14),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: _InfoBox(
-                      bg: c.blueSoft,
-                      fg: c.blue,
-                      big: card.partner,
-                      title: partnerScript,
-                      sub: context.tr('same sound', '同一個音'),
+                  if (card.examples.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      context.tr('EXAMPLE WORDS · HOLD SPEAKER FOR SLOW', '例詞 · 長按喇叭可放慢'),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1, color: c.muted),
                     ),
-                  ),
-                  if (card.lookAlike.isNotEmpty) ...[
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _InfoBox(
-                        bg: c.amberSoft,
-                        fg: c.amber,
-                        big: card.lookAlike.join(' '),
-                        title: context.tr("Don't mix up", '別混淆'),
-                        sub: '',
-                        icon: Icons.warning_amber_rounded,
-                      ),
-                    ),
+                    const SizedBox(height: 4),
+                    for (final e in card.examples) _ExampleRow(example: e, highlight: card.front),
                   ],
+                  const SizedBox(height: 12),
+                  Text(context.tr('Tap empty space = Got it', '點空白處 = 懂了'),
+                      textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.muted)),
                 ],
               ),
-              if (card.examples.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text(
-                  context.tr('EXAMPLE WORDS · HOLD SPEAKER FOR SLOW', '例詞 · 長按喇叭可放慢'),
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1, color: c.muted),
-                ),
-                const SizedBox(height: 4),
-                for (final e in card.examples) _ExampleRow(example: e, highlight: card.front),
-              ],
-              const SizedBox(height: 12),
-              Text(context.tr('Tap empty space = Got it', '點空白處 = 懂了'),
-                  textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.muted)),
-            ],
-          ),
-          ),
+            ),
           ),
         ),
       ),

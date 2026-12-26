@@ -90,7 +90,9 @@ class _WordCardState extends State<WordCard> {
             color: look.bg,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: Plate.gold, width: 2),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 20, offset: const Offset(0, 8))],
+            boxShadow: [
+              BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 20, offset: const Offset(0, 8))
+            ],
           ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
@@ -165,84 +167,88 @@ class _WordCardState extends State<WordCard> {
     final showKana = card.kana.isNotEmpty && card.kana != card.front;
     return LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: box.maxHeight),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(height: 12),
-            if (card.photo.isNotEmpty) ...[
-              _photo(110),
-              const SizedBox(height: 8),
-            ],
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(card.front, maxLines: 1, style: TextStyle(fontFamily: kanaFont, fontSize: 40, color: look.soft)),
-            ),
-            if (showKana)
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 12),
+              if (card.photo.isNotEmpty) ...[
+                _photo(110),
+                const SizedBox(height: 8),
+              ],
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(card.kana, maxLines: 1, style: TextStyle(fontFamily: kanaFont, fontSize: 28, color: look.text)),
+                child: Text(card.front,
+                    maxLines: 1, style: TextStyle(fontFamily: kanaFont, fontSize: 40, color: look.soft)),
               ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: Text(
-                    card.romaji,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: look.accent, height: 1.15),
-                  ),
+              if (showKana)
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(card.kana,
+                      maxLines: 1, style: TextStyle(fontFamily: kanaFont, fontSize: 28, color: look.text)),
                 ),
-                const SizedBox(width: 12),
-                SpeakButton(
-                  text: card.front,
-                  reading: card.reading,
-                  background: look.accent,
-                  foreground: look.bg,
-                  label: '${context.tr('Play', '播放')} ${card.romaji}',
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(card.meaningIn(context.isZh), textAlign: TextAlign.center, style: TextStyle(fontSize: 18, color: look.text)),
-            if (card.note.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(color: look.tip, borderRadius: BorderRadius.circular(12)),
-                child: Text(card.noteIn(context.isZh).replaceAll('-', '\u2011'), // keeps ko-o-hi-i on one line
-                     textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: look.soft)),
-              ),
-            ],
-            const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < AppState.masteryDays; i++)
-                  Container(
-                    width: 10,
-                    height: 10,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i < mastery ? look.accent : Colors.transparent,
-                      border: Border.all(color: i < mastery ? look.accent : look.border, width: 2),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Text(
+                      card.romaji,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: look.accent, height: 1.15),
                     ),
                   ),
-                const SizedBox(width: 6),
-                Text(
-                  mastery >= AppState.masteryDays
-                      ? context.tr('Mastered', '已精通')
-                      : context.tr('Tap card = Got it', '點卡片 = 懂了'),
-                  style: TextStyle(fontSize: 12, color: look.soft),
+                  const SizedBox(width: 12),
+                  SpeakButton(
+                    text: card.front,
+                    reading: card.reading,
+                    background: look.accent,
+                    foreground: look.bg,
+                    label: '${context.tr('Play', '播放')} ${card.romaji}',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(card.meaningIn(context.isZh),
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 18, color: look.text)),
+              if (card.note.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(color: look.tip, borderRadius: BorderRadius.circular(12)),
+                  child: Text(card.noteIn(context.isZh).replaceAll('-', '\u2011'), // keeps ko-o-hi-i on one line
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: look.soft)),
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: 14),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < AppState.masteryDays; i++)
+                    Container(
+                      width: 10,
+                      height: 10,
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: i < mastery ? look.accent : Colors.transparent,
+                        border: Border.all(color: i < mastery ? look.accent : look.border, width: 2),
+                      ),
+                    ),
+                  const SizedBox(width: 6),
+                  Text(
+                    mastery >= AppState.masteryDays
+                        ? context.tr('Mastered', '已精通')
+                        : context.tr('Tap card = Got it', '點卡片 = 懂了'),
+                    style: TextStyle(fontSize: 12, color: look.soft),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
