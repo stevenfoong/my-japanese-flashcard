@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../heroes.dart';
 
 import '../services/app_state.dart';
 import '../services/speech.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'hero_pick_screen.dart';
 
 const String buildNumber = String.fromEnvironment('BUILD_NUMBER', defaultValue: 'dev');
 
@@ -34,6 +38,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SizedBox(width: 10),
                   Text('Settings', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
                 ],
+              ),
+              const SizedBox(height: 22),
+              const SectionLabel('Leading the way'),
+              Panel(
+                padding: EdgeInsets.zero,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  leading: ClipOval(
+                    child: Container(
+                      color: HeroInfo.lead.tint(context),
+                      child: HeroPortrait(hero: HeroInfo.lead, mood: Mood.happy, width: 52, height: 52),
+                    ),
+                  ),
+                  title: Text('${HeroInfo.lead.name} · ${HeroInfo.lead.role}',
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  subtitle: Text('${HeroInfo.partner.name} travels along and cheers you on',
+                      style: TextStyle(fontSize: 12, color: c.muted)),
+                  trailing: Text('Change', style: TextStyle(fontWeight: FontWeight.w700, color: c.blue)),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const HeroPickScreen(fromSettings: true)),
+                  ),
+                ),
               ),
               const SizedBox(height: 22),
               const SectionLabel('Appearance'),
@@ -151,6 +177,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         what: "Your phone's Japanese text-to-speech voice",
                         license: 'Provided by your phone',
                       ),
+                    const _CreditRow(
+                      name: 'Finn, Mira and item art',
+                      what: 'From Mergelore',
+                      license: '© Barehand',
+                    ),
                     ListTile(
                       shape: Border(top: BorderSide(color: c.line)),
                       title: const Text('Open-source licenses', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
@@ -162,6 +193,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              Material(
+                color: c.inverse,
+                borderRadius: BorderRadius.circular(20),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Made by Barehand', style: TextStyle(fontSize: 12, color: c.onInverseMuted)),
+                              Text('From the world of Mergelore',
+                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.onInverse)),
+                              Text('barehandsgame.com', style: TextStyle(fontSize: 12, color: Color(0xFFF2C48D))),
+                            ],
+                          ),
+                        ),
+                        Icon(Icons.open_in_new_rounded, color: c.onInverse),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 18),

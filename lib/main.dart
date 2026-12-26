@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'screens/hero_pick_screen.dart';
 import 'screens/home_screen.dart';
 import 'services/app_state.dart';
 import 'services/speech.dart';
@@ -42,7 +43,11 @@ class KanaApp extends StatelessWidget {
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),
         themeMode: AppState.instance.themeMode,
-        home: const HomeScreen(),
+        home: !AppState.instance.loaded
+            ? const Scaffold(body: SizedBox.shrink())
+            : AppState.instance.heroChosen
+                ? const HomeScreen()
+                : const HeroPickScreen(),
       ),
     );
   }

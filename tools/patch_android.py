@@ -1,7 +1,8 @@
 """Adjust the Android files that `flutter create` generates during the CI build.
 
 - App name shown on the phone
-- Lets the app find the phone's text-to-speech engine (needed on Android 11+)
+- Lets the app find the phone's text-to-speech engine and open web links
+  (both needed on Android 11+)
 - Signs release builds with the shared key from the KANA_KEYSTORE file, so
   every APK installs as an update over the previous one
 - Stops the release-build code shrinker from removing plugin code that is
@@ -16,7 +17,9 @@ manifest = Path("android/app/src/main/AndroidManifest.xml")
 text = manifest.read_text(encoding="utf-8")
 
 tts = ('<intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n'
-       '        </intent>')
+       '        </intent>\n'
+       '        <intent>\n            <action android:name="android.intent.action.VIEW" />\n'
+       '            <data android:scheme="https" />\n        </intent>')
 if "TTS_SERVICE" not in text:
     if "<queries>" in text:
         text = text.replace("<queries>", "<queries>\n        " + tts, 1)

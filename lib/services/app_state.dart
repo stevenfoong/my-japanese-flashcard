@@ -61,6 +61,21 @@ class AppState extends ChangeNotifier {
   String? resumeSetKey;
   String? resumeCardId;
 
+  /// True once saved data has been read (or failed to read).
+  bool loaded = false;
+
+  /// Which Mergelore hero leads the way: 'finn' or 'mira'.
+  String hero = 'finn';
+
+  /// False until the player has picked a hero on first launch.
+  bool heroChosen = false;
+
+  /// Quick 5 sessions finished, for the Time Potion badge.
+  int quickSessions = 0;
+
+  /// Badges earned: badge id -> day earned.
+  final Map<String, String> earned = {};
+
   Future<void> init() async {
     try {
       final prefs = await SharedPreferences.getInstance().timeout(const Duration(seconds: 8));
@@ -82,9 +97,14 @@ class AppState extends ChangeNotifier {
       });
       resumeSetKey = prefs.getString('resume_set');
       resumeCardId = prefs.getString('resume_card');
+      hero = prefs.getString('hero') ?? 'finn';
+      heroChosen = prefs.getString('hero') != null;
+      quickSessions = prefs.getInt('quick_sessions') ?? 0;
+      _readJson('earned').forEach((k, v) => earned[k] = v.toString());
     } catch (e) {
       initError = 'Saved data could not be loaded: $e';
     }
+    loaded = true;
     notifyListeners();
   }
 
@@ -118,6 +138,41 @@ class AppState extends ChangeNotifier {
       ThemeMode.dark => 'dark',
       ThemeMode.system => 'system',
     });
+  }
+
+  Future<void> setHero(String id) async {
+    hero = id;
+    heroChosen = true;
+    notifyListeners();
+    await _prefs?.setString('hero', id);
+  }
+
+  // ---- Badges ----
+
+  /// Cards with all mastery dots filled whose id starts with [prefix] ('hira-', 'kata-').
+  int masteredCount(String prefix) => _progress.entries
+      .where((e) => e.key.startsWith(prefix) && e.value.rightDays.length >= masteryDays)
+      .length;
+
+  /// Days this calendar month with at least one flip.
+  int get daysPractisedThisMonth {
+    final now = DateTime.now();
+    final prefix = dayKey(now).substring(0, 8);
+    return _daily.entries.where((e) => e.key.startsWith(prefix) && e.value > 0).length;
+  }
+
+  Future<void> recordQuickSession() async {
+    quickSessions++;
+    notifyListeners();
+    await _prefs?.setInt('quick_sessions', quickSessions);
+  }
+
+  Future<void> markEarned(Iterable<String> ids) async {
+    for (final id in ids) {
+      earned[id] = dayKey(DateTime.now());
+    }
+    notifyListeners();
+    await _prefs?.setString('earned', jsonEncode(earned));
   }
 
   // ---- Daily counts and streak ----

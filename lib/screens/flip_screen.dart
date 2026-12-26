@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../badges.dart';
+import '../heroes.dart';
 import '../models.dart';
 import '../services/app_state.dart';
 import '../services/decks.dart';
@@ -42,6 +45,52 @@ class _FlipScreenState extends State<FlipScreen> {
   bool _flipped = false;
   int _shown = 0;
   int _answered = 0;
+
+  /// "Got it" answers in a row this session, for the hero's cheer.
+  int _gotRow = 0;
+
+  /// Card number of the last look-alike tip, so tips don't nag.
+  int _lastTipAt = -10;
+
+  /// A short hero reaction shown over the bottom of the card.
+  (Mood, String)? _reaction;
+  Timer? _reactionTimer;
+  bool _dialogOpen = false;
+
+  @override
+  void dispose() {
+    _reactionTimer?.cancel();
+    super.dispose();
+  }
+
+  void _react(Mood mood, String text) {
+    _reactionTimer?.cancel();
+    setState(() => _reaction = (mood, text));
+    _reactionTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _reaction = null);
+    });
+  }
+
+  /// Awards any badge just reached and lets the hero present it.
+  Future<void> _checkBadges() async {
+    final fresh = await TravelBadge.collectNew();
+    if (fresh.isEmpty || !mounted || _dialogOpen) return;
+    final b = fresh.first;
+    final more = fresh.length - 1;
+    _dialogOpen = true;
+    await showHeroDialog(
+      context,
+      mood: Mood.surprised,
+      text: more > 0
+          ? 'Is that a ${b.name}? You earned it! And $more more ${more == 1 ? 'item' : 'items'} in your Travel pack.'
+          : 'Is that a ${b.name}? You earned it!',
+      itemImage: b.image,
+      itemName: b.name,
+      itemWhy: b.how,
+      cta: 'Add to my pack',
+    );
+    _dialogOpen = false;
+  }
 
   @override
   void initState() {
@@ -115,7 +164,7 @@ class _FlipScreenState extends State<FlipScreen> {
     if (card == null || _flipped) return;
     setState(() => _flipped = true);
     if (_state.autoPlay) Speech.speak(card.front, reading: card.reading);
-    _state.recordFlip(card);
+    _state.recordFlip(card).then((_) => _checkBadges());
   }
 
   Future<void> _answer(Answer? a) async {
@@ -123,7 +172,20 @@ class _FlipScreenState extends State<FlipScreen> {
     if (card == null) return;
     if (a != null) {
       await _state.answer(card, a);
-      if (a == Answer.again) _againQueue.add((card.id, _shown + 4));
+      if (a == Answer.again) {
+        _againQueue.add((card.id, _shown + 4));
+        _gotRow = 0;
+        if (card.lookAlike.isNotEmpty && _shown - _lastTipAt >= 4) {
+          _lastTipAt = _shown;
+          _react(Mood.thinking,
+              '${card.front} again? It is easy to mix up with ${card.lookAlike.join(' and ')}. Look closely at the shape.');
+        }
+      } else {
+        _gotRow++;
+        if (const [10, 25, 50, 100].contains(_gotRow)) {
+          _react(Mood.happy, "$_gotRow in a row! You're reading faster than I am.");
+        }
+      }
       _answered++;
       final limit = widget.limit;
       if (limit != null && _answered >= limit) {
@@ -134,31 +196,53 @@ class _FlipScreenState extends State<FlipScreen> {
     if (mounted) _show(_pickNext());
   }
 
-  void _finishQuick() {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Nice work!'),
-        content: Text('${widget.limit} cards done. Every little session keeps your streak alive.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).pop();
-            },
-            child: const Text('Back home'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              setState(() => _answered = 0);
-              _show(_pickNext());
-            },
-            child: const Text('5 more'),
-          ),
-        ],
+  Future<void> _finishQuick() async {
+    await _state.recordQuickSession();
+    await _checkBadges();
+    if (!mounted) return;
+    _dialogOpen = true;
+    final home = await showHeroDialog(
+      context,
+      mood: Mood.laugh,
+      withPartner: true,
+      text: '${widget.limit} down, and the streak lives! Same time tomorrow?',
+      cta: 'Back home',
+      secondary: '5 more',
+    );
+    _dialogOpen = false;
+    if (!mounted) return;
+    if (home) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _answered = 0);
+      _show(_pickNext());
+    }
+  }
+
+  Widget _cardArea(KanaCard? card, AppColors c) {
+    if (card == null) {
+      return Center(
+        child: _error == null
+            ? const CircularProgressIndicator()
+            : SelectableText(_error!, style: TextStyle(color: c.redText)),
+      );
+    }
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      transitionBuilder: (child, anim) => FadeTransition(
+        opacity: anim,
+        child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(anim), child: child),
       ),
+      child: card.isWord
+          ? WordCard(
+              key: ValueKey('${_flipped ? 'b' : 'f'}${card.id}$_shown'),
+              card: card,
+              flipped: _flipped,
+              onTap: _flipped ? () => _answer(Answer.gotIt) : _flip,
+            )
+          : _flipped
+              ? _CardBack(key: ValueKey('b${card.id}$_shown'), card: card, onEmptyTap: () => _answer(Answer.gotIt))
+              : _CardFront(key: ValueKey('f${card.id}$_shown'), card: card, onTap: _flip),
     );
   }
 
@@ -204,29 +288,31 @@ class _FlipScreenState extends State<FlipScreen> {
               ),
               const SizedBox(height: 14),
               Expanded(
-                child: card == null
-                    ? Center(
-                        child: _error == null
-                            ? const CircularProgressIndicator()
-                            : SelectableText(_error!, style: TextStyle(color: c.redText)),
-                      )
-                    : AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        transitionBuilder: (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(anim), child: child),
-                        ),
-                        child: card.isWord
-                            ? WordCard(
-                                key: ValueKey('${_flipped ? 'b' : 'f'}${card.id}$_shown'),
-                                card: card,
-                                flipped: _flipped,
-                                onTap: _flipped ? () => _answer(Answer.gotIt) : _flip,
-                              )
-                            : _flipped
-                                ? _CardBack(key: ValueKey('b${card.id}$_shown'), card: card, onEmptyTap: () => _answer(Answer.gotIt))
-                                : _CardFront(key: ValueKey('f${card.id}$_shown'), card: card, onTap: _flip),
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: _cardArea(card, c)),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        child: _reaction == null
+                            ? const SizedBox.shrink()
+                            : GestureDetector(
+                                key: ValueKey(_reaction),
+                                onTap: () => setState(() => _reaction = null),
+                                child: HeroSays(
+                                  hero: HeroInfo.lead,
+                                  mood: _reaction!.$1,
+                                  text: _reaction!.$2,
+                                  portraitWidth: 82,
+                                ),
+                              ),
                       ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 14),
               Row(

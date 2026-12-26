@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../badges.dart';
+import '../heroes.dart';
 import '../models.dart';
 import '../services/app_state.dart';
 import '../services/decks.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'badges_screen.dart';
 import 'flip_screen.dart';
 import 'settings_screen.dart';
 
@@ -36,8 +40,6 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('おかえり · Welcome back', style: TextStyle(fontSize: 13, color: c.muted)),
-                          const SizedBox(height: 2),
                           const Text("Let's practice", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                         ],
                       ),
@@ -71,7 +73,9 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
+                _HeroBanner(state: state),
+                const SizedBox(height: 14),
                 Row(
                   children: [
                     Expanded(
@@ -109,6 +113,8 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 10),
+                _TravelPackTile(state: state),
                 const SizedBox(height: 20),
                 const Text('Practice', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
@@ -174,9 +180,93 @@ class HomeScreen extends StatelessWidget {
                   ('口', 'Signs & shops', 'Toilets, doors, open or closed'),
                 ])
                   _DeckTile(glyph: s.$1, title: s.$2, sub: s.$3, bg: c.track, fg: c.muted, onTap: null),
+                const SizedBox(height: 12),
+                Center(
+                  child: TextButton(
+                    onPressed: () => launchUrl(Uri.parse(studioUrl), mode: LaunchMode.externalApplication),
+                    child: Text('Made by Barehand · from the world of Mergelore',
+                        style: TextStyle(fontSize: 12, color: c.blue, decoration: TextDecoration.underline)),
+                  ),
+                ),
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// The lead hero greets the player and reacts to today's progress.
+class _HeroBanner extends StatelessWidget {
+  const _HeroBanner({required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final hero = HeroInfo.lead;
+    final flips = state.todayFlips;
+    final streak = state.streak;
+    final late = DateTime.now().hour >= 19;
+    final (Mood mood, String line) = switch (flips) {
+      0 when late && streak > 0 => (Mood.tired, 'Long day? One card is enough to keep our $streak-day streak.'),
+      0 when streak > 0 => (Mood.neutral, "Ready for today's travel prep? We're on a $streak-day streak."),
+      0 => (Mood.neutral, "Ready to learn the signs of this realm? Let's start with a few cards."),
+      >= 50 => (Mood.laugh, "$flips flips today! You're reading faster than I am."),
+      _ => (Mood.happy, '$flips flips so far today. Shall we do a few more?'),
+    };
+    return HeroSays(hero: hero, mood: mood, kana: timeGreeting(), text: line);
+  }
+}
+
+/// Shortcut to the Travel pack, showing the newest item earned.
+class _TravelPackTile extends StatelessWidget {
+  const _TravelPackTile({required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final earned = TravelBadge.all.where((b) => b.earned(state)).toList();
+    final next = TravelBadge.all.where((b) => !b.earned(state)).toList()
+      ..sort((a, b) => (b.current(state) / b.target).compareTo(a.current(state) / a.target));
+    final show = earned.isNotEmpty ? earned.last : TravelBadge.all.first;
+    final sub = next.isEmpty
+        ? 'Every item collected!'
+        : 'Next: ${next.first.name} · ${next.first.current(state)} / ${next.first.target}';
+    return Material(
+      color: c.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: c.line)),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BadgesScreen())),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Opacity(
+                  opacity: earned.isEmpty ? 0.4 : 1,
+                  child: Image.asset(show.image, width: 48, height: 48, filterQuality: FilterQuality.none),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Travel pack · ${earned.length} of ${TravelBadge.all.length} items',
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                    Text(sub, style: TextStyle(fontSize: 12, color: c.muted)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c.muted),
+            ],
+          ),
         ),
       ),
     );

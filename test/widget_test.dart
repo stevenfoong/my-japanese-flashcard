@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kana_cards/badges.dart';
+import 'package:kana_cards/heroes.dart';
 import 'package:kana_cards/models.dart';
 
 void main() {
@@ -45,4 +47,17 @@ void main() {
       }
     });
   }
+
+  test('every hero expression and badge item has an image', () {
+    for (final h in HeroInfo.all) {
+      for (final m in Mood.values) {
+        expect(File(h.portrait(m)).existsSync(), isTrue, reason: h.portrait(m));
+      }
+    }
+    final ids = <String>{};
+    for (final b in TravelBadge.all) {
+      expect(File(b.image).existsSync(), isTrue, reason: b.image);
+      expect(ids.add(b.id), isTrue, reason: 'duplicate badge id ${b.id}');
+    }
+  });
 }
